@@ -64,7 +64,7 @@ async function init() {
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = -0.01;
   scene.add(shadow);
-  const req = await fetch("./xlx.glb.gz?v=ge1");
+  const req = await fetch("./xlx.glb.gz?v=cmd1");
   if (!req.ok) throw Error("GLB " + req.status);
   const packed = new Uint8Array(await req.arrayBuffer());
   $("progress").textContent = "Organizando os conjuntos…";
@@ -110,15 +110,15 @@ async function init() {
     g.name = node.userData.gname;
     g.userData = node.userData;
     const byMat = new Map();
+    node.updateMatrixWorld(true);
     node.traverse((o) => {
       if (!o.isMesh) return;
       pieces++;
       if (o.material.name === "Lente do painel") return;
-      o.updateMatrix();
       const geo = o.geometry;
       const n = surface(o.material);
       if (!byMat.has(n)) byMat.set(n, []);
-      geo.applyMatrix4(o.matrix);
+      geo.applyMatrix4(o.matrixWorld);
       byMat.get(n).push(geo);
     });
     for (const [m, geos] of byMat) {
@@ -134,7 +134,7 @@ async function init() {
     scene.add(g);
   }
   gltf.scene.clear();
-  if (groups.length !== 136) throw Error("Conjuntos " + groups.length);
+  if (groups.length !== 144) throw Error("Conjuntos " + groups.length);
   let mode = 0,
     selected = null,
     solo = false,
@@ -172,7 +172,8 @@ async function init() {
         .lerp(V(...m.end), spread)
         .normalize();
     if (solo) dir.copy(cam.position).sub(orbit.target).normalize();
-    if (!solo && mode === 3) cam.up.set(0.8, 0.6, 0);
+    if (!solo && ["painel", "ignicao"].includes(m.key)) cam.up.set(0.8, 0.6, 0);
+    else if (m.key === "chave") cam.up.set(-0.6, 0.8, 0);
     else cam.up.set(0, 1, 0);
     cam.position.copy(dir);
     cam.lookAt(0, 0, 0);
@@ -236,7 +237,7 @@ async function init() {
     $("selection").hidden = !g;
     if (g) $("part").textContent = labels[g.name] ?? g.name;
     $("solo").textContent = solo ? "Voltar" : "Isolar";
-    $("line").hidden = solo || mode === 3;
+    $("line").hidden = solo || ["painel", "chave"].includes(modes[mode].key);
   }
   function clear() {
     let refit = solo;

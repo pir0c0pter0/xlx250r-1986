@@ -4,8 +4,29 @@ const farol = ({ gname }) =>
   ["Farol e carenagem", "Grade do farol", "Óptica"].includes(gname) ||
   gname.startsWith("Pisca 1 /");
 const garfo = ({ cat, gname }) => cat === 7 || gname === "Para-lama dianteiro";
+const painel = (u) =>
+  ["Painel", "Tambor da ignição", "Chave de ignição"].includes(u.gname);
 const frente = (u) =>
-  farol(u) || garfo(u) || u.cat === 2 || u.cat === 12 || u.gname === "Painel";
+  farol(u) || garfo(u) || u.cat === 2 || u.cat === 12 || painel(u);
+
+function detalhe(key, dir, end, offsets) {
+  return {
+    key,
+    dir,
+    end,
+    offsets,
+    frames: [0],
+    accept: ({ gname }) => Object.hasOwn(offsets, gname),
+  };
+}
+function punho(lado) {
+  const s = lado === "esquerdo" ? 1 : -1;
+  return detalhe(lado, [-0.79, 0.64, -s * 0.12], [-0.97, 0.53, -s * 0.47], {
+    ["Interruptores " + lado + "s"]: [0, 0, 0],
+    ["Teclas do punho " + lado]: [-0.006, 0.103, -0.032 * s],
+    ["Fixação do punho " + lado]: [-0.04, -0.068, 0.026 * s],
+  });
+}
 
 export const modes = [
   {
@@ -31,7 +52,7 @@ export const modes = [
   },
   {
     key: "painel",
-    accept: (u) => u.gname === "Painel",
+    accept: painel,
     dir: [-0.66, 0.82, 0.015],
     end: [-0.66, 0.82, 0.015],
     frames: [0],
@@ -74,6 +95,13 @@ export const modes = [
     // Na vista do piloto, a direita corresponde a +Z no glTF.
     offsets: {
       Guidão: [0, 0, 0],
+      "Castanhas do guidão": [-0.044, 0.075, 0],
+      "Parafusos das castanhas": [-0.092, 0.16, 0],
+      "Teclas do punho esquerdo": [-0.078, 0.121, -0.25],
+      "Teclas do punho direito": [-0.078, 0.121, 0.25],
+      "Fixação do punho esquerdo": [-0.057, -0.062, -0.25],
+      "Fixação do punho direito": [-0.057, -0.062, 0.25],
+
       "Manopla direita": [-0.066, 0.01, 0.35],
       "Manopla esquerda": [-0.066, 0.01, -0.35],
       "Interruptores direitos": [-0.044, 0.02, 0.25],
@@ -99,6 +127,19 @@ export const modes = [
       "Protetor do coletor": [0.19, 0.49, 0.12],
     },
   },
+  punho("esquerdo"),
+  punho("direito"),
+  detalhe("ignicao", [-0.79, 0.88, -0.5], [-0.72, 0.55, -0.87], {
+    "Tambor da ignição": [0, 0, 0],
+    "Chave de ignição": [-0.036, 0.052, 0.022],
+  }),
+  detalhe("fixadores", [-1, 0.99, 0.37], [-1, 0.34, 0.42], {
+    "Castanhas do guidão": [0, 0, 0],
+    "Parafusos das castanhas": [-0.036, 0.073, 0],
+  }),
+  detalhe("chave", [0.38, 0.38, 0.94], [0.38, 0.38, 0.94], {
+    "Chave de ignição": [0, 0, 0],
+  }),
 ];
 
 // As malhas já incorporam as transformações locais. Cada conjunto só se desloca.

@@ -20,11 +20,11 @@ test("GLB 2.0 autocontido, sem caminhos privados", () => {
   const names = rear.children.map((i) => glb.nodes[i].name);
   assert.ok(names.includes("Modelo XLX") && names.includes("Modelo 250R"));
 });
-test("136 conjuntos com oito posições e todas as peças presentes", () => {
-  assert.equal(groups.length, 136);
+test("144 conjuntos com oito posições e todas as peças presentes", () => {
+  assert.equal(groups.length, 144);
   assert.equal(
     groups.reduce((count, g) => count + g.children.length, 0),
-    2566,
+    2732,
   );
   for (const g of groups) {
     const { pose, cat } = g.extras;
@@ -52,6 +52,8 @@ test("a página usa arquivos locais e o pacote compilado", () => {
     "moto.webp",
     "farol.webp",
     "guidao.webp",
+    "ignicao.webp",
+    "fixadores.webp",
     "direita.webp",
     "esquerda.webp",
     "ponteira.webp",
@@ -73,7 +75,7 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
     decode(readFileSync("docs/xlx.glb.gz")).buffer,
     "",
   );
-  assert.equal(scene.children.length, 136);
+  assert.equal(scene.children.length, 144);
   const rear = scene.children.find(
     (g) => g.userData.gname === "Para-lama traseiro",
   );
@@ -86,20 +88,26 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
   );
 });
 
-test("dez vistas acessíveis e conjuntos da dianteira", () => {
+test("quinze vistas acessíveis e conjuntos da dianteira", () => {
   const html = readFileSync("docs/index.html", "utf8");
   const tabs = Array.from(
     html.matchAll(/<button\s+data-view="([^"]+)"/g),
     (m) => m[1],
   );
   assert.deepEqual(tabs.toSorted(), modes.map((m) => m.key).sort());
-  assert.equal(new Set(tabs).size, 10);
+  assert.equal(new Set(tabs).size, 15);
   const selected = (key) =>
     groups.filter((g) => modes.find((m) => m.key === key).accept(g.extras));
   const front = selected("frente");
-  assert.equal(front.length, 36);
+  assert.equal(front.length, 44);
   for (const [key, count] of [
-    ["guidao", 9],
+    ["guidao", 15],
+    ["esquerdo", 3],
+    ["direito", 3],
+    ["ignicao", 2],
+    ["fixadores", 2],
+    ["chave", 1],
+    ["painel", 3],
     ["farol", 5],
     ["roda", 8],
     ["garfo", 12],
@@ -140,9 +148,13 @@ test("o enquadramento considera a rotação da câmera e a separação das peça
   assert.ok(w >= 4 && w < 5 && h >= 8 && h < 10);
 });
 
-test("guidão e escapamento separam cada conjunto com seu próprio deslocamento", () => {
+test("vistas explodidas de detalhe separam cada conjunto com seu próprio deslocamento", () => {
   for (const [key, count] of [
-    ["guidao", 9],
+    ["guidao", 15],
+    ["esquerdo", 3],
+    ["direito", 3],
+    ["ignicao", 2],
+    ["fixadores", 2],
     ["escapamento", 6],
   ]) {
     const view = modes.find((m) => m.key === key);
@@ -156,4 +168,22 @@ test("guidão e escapamento separam cada conjunto com seu próprio deslocamento"
     assert.equal(new Set(moves.map((v) => v.join())).size, count);
     assert.deepEqual(view.frames, [0]);
   }
+});
+
+test("os punhos, a chave e os parafusos correspondem às vistas de detalhe", () => {
+  const itens = (key) =>
+    groups
+      .filter((g) => modes.find((m) => m.key === key).accept(g.extras))
+      .flatMap((g) => g.children.map((i) => glb.nodes[i].extras.part));
+  const chave = itens("chave");
+  assert.ok(chave.includes("Argola bipartida"));
+  assert.ok(chave.every((nome) => itens("ignicao").includes(nome)));
+  assert.ok(itens("ignicao").every((nome) => itens("painel").includes(nome)));
+  assert.ok(itens("esquerdo").includes("Buzina • botão amarelo"));
+  assert.ok(itens("direito").includes("Relevo • ENGINE"));
+  assert.equal(
+    itens("fixadores").filter((n) => n.startsWith("Parafuso flangeado • M8"))
+      .length,
+    4,
+  );
 });
