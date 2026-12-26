@@ -64,7 +64,7 @@ async function init() {
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = -0.01;
   scene.add(shadow);
-  const req = await fetch("./xlx.glb.gz?v=cmd1");
+  const req = await fetch("./xlx.glb.gz?v=tm1");
   if (!req.ok) throw Error("GLB " + req.status);
   const packed = new Uint8Array(await req.arrayBuffer());
   $("progress").textContent = "Organizando os conjuntos…";
@@ -77,8 +77,17 @@ async function init() {
   const groups = [],
     materials = new Map();
   let pieces = 0;
-  function surface(m) {
-    if (!materials.has(m)) {
+  const tankDecals = new Map();
+  function surface(m, group) {
+    // As faixas ficam a menos de 1 mm da chapa. Ajustar a profundidade
+    // só no tanque para preservar o acabamento nas outras peças.
+    const decal =
+      group === "Tanque" &&
+      /^(Azul • faixas|Azul royal|Branco • esmalte|Branco • decalques)/.test(
+        m.name,
+      );
+    const cache = decal ? tankDecals : materials;
+    if (!cache.has(m)) {
       let n = new T.MeshStandardMaterial({
         name: m.name,
         color: m.color,
@@ -100,9 +109,14 @@ async function init() {
         n.color.multiplyScalar(0.84);
         n.roughness = 0.31;
       }
-      materials.set(m, n);
+      if (decal) {
+        n.polygonOffset = true;
+        n.polygonOffsetFactor = -0.86;
+        n.polygonOffsetUnits = n.name.includes("decalques") ? -96 : -42;
+      }
+      cache.set(m, n);
     }
-    return materials.get(m);
+    return cache.get(m);
   }
   for (let node of gltf.scene.children) {
     if (!node.userData.gname) continue;
@@ -116,7 +130,7 @@ async function init() {
       pieces++;
       if (o.material.name === "Lente do painel") return;
       const geo = o.geometry;
-      const n = surface(o.material);
+      const n = surface(o.material, g.name);
       if (!byMat.has(n)) byMat.set(n, []);
       geo.applyMatrix4(o.matrixWorld);
       byMat.get(n).push(geo);

@@ -24,7 +24,7 @@ test("144 conjuntos com oito posições e todas as peças presentes", () => {
   assert.equal(groups.length, 144);
   assert.equal(
     groups.reduce((count, g) => count + g.children.length, 0),
-    2732,
+    3509,
   );
   for (const g of groups) {
     const { pose, cat } = g.extras;
@@ -50,6 +50,8 @@ test("a página usa arquivos locais e o pacote compilado", () => {
   for (const name of [
     "app.js",
     "moto.webp",
+    "tanque.webp",
+    "motor.webp",
     "farol.webp",
     "guidao.webp",
     "ignicao.webp",
@@ -88,14 +90,14 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
   );
 });
 
-test("quinze vistas acessíveis e conjuntos da dianteira", () => {
+test("dezesseis vistas acessíveis e conjuntos da dianteira", () => {
   const html = readFileSync("docs/index.html", "utf8");
   const tabs = Array.from(
     html.matchAll(/<button\s+data-view="([^"]+)"/g),
     (m) => m[1],
   );
   assert.deepEqual(tabs.toSorted(), modes.map((m) => m.key).sort());
-  assert.equal(new Set(tabs).size, 15);
+  assert.equal(new Set(tabs).size, 16);
   const selected = (key) =>
     groups.filter((g) => modes.find((m) => m.key === key).accept(g.extras));
   const front = selected("frente");
@@ -156,6 +158,7 @@ test("vistas explodidas de detalhe separam cada conjunto com seu próprio desloc
     ["ignicao", 2],
     ["fixadores", 2],
     ["escapamento", 6],
+    ["tanque", 3],
   ]) {
     const view = modes.find((m) => m.key === key);
     const names = groups
@@ -186,4 +189,20 @@ test("os punhos, a chave e os parafusos correspondem às vistas de detalhe", () 
       .length,
     4,
   );
+});
+
+test("a boca fica no tanque e o motor inclui os detalhes do RFVC", () => {
+  const parts = (group) =>
+    groups
+      .find((g) => g.extras.gname === group)
+      .children.map((i) => glb.nodes[i].extras.part);
+  assert.ok(parts("Tanque").includes("Gargalo"));
+  assert.ok(parts("Tampa e respiro").includes("Tampa de combustível"));
+  assert.ok(parts("Cilindro e aletas").includes("Tubo de lubrificação"));
+  assert.ok(parts("Tampa direita").includes("Domo da embreagem"));
+  assert.ok(parts("Tampa esquerda").includes("Domo do alternador"));
+  const motor = modes.find((m) => m.key === "motor");
+  const selected = groups.filter((g) => motor.accept(g.extras));
+  assert.equal(selected.length, 34);
+  assert.equal(selected.flatMap((g) => g.children).length, 954);
 });

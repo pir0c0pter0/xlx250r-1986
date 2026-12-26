@@ -140,6 +140,11 @@ export const modes = [
   detalhe("chave", [0.38, 0.38, 0.94], [0.38, 0.38, 0.94], {
     "Chave de ignição": [0, 0, 0],
   }),
+  detalhe("tanque", [-0.46, 0.32, 1], [0.35, 0.45, 1], {
+    Tanque: [0, 0, 0],
+    "Tampa e respiro": [0, 0.164, 0],
+    "Torneira e filtro": [-0.074, -0.115, -0.13],
+  }),
 ];
 
 // As malhas já incorporam as transformações locais. Cada conjunto só se desloca.

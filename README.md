@@ -9,7 +9,7 @@
 
 [![Modelo da XLX com banco azul, tanque vermelho e farol circular](docs/moto.webp)](https://pir0c0pter0.github.io/xlx250r-1986/)
 
-**2.732 objetos gráficos** &nbsp; · &nbsp; **144 conjuntos** &nbsp; · &nbsp; **19 coleções de origem**
+**3.509 objetos gráficos** &nbsp; · &nbsp; **144 conjuntos** &nbsp; · &nbsp; **19 coleções de origem**
 
 [Punho esquerdo](https://pir0c0pter0.github.io/xlx250r-1986/#esquerdo) &nbsp; / &nbsp; [Punho direito](https://pir0c0pter0.github.io/xlx250r-1986/#direito) &nbsp; / &nbsp; [Ignição](https://pir0c0pter0.github.io/xlx250r-1986/#ignicao) &nbsp; / &nbsp; [Chave](https://pir0c0pter0.github.io/xlx250r-1986/#chave) &nbsp; / &nbsp; [Parafusos M8](https://pir0c0pter0.github.io/xlx250r-1986/#fixadores)
 
@@ -17,7 +17,7 @@
 
 [Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) &nbsp; / &nbsp; [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol) &nbsp; / &nbsp; [Roda](https://pir0c0pter0.github.io/xlx250r-1986/#roda) &nbsp; / &nbsp; [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo)
 
-[Motor](https://pir0c0pter0.github.io/xlx250r-1986/#motor) &nbsp; / &nbsp; [Carburador](https://pir0c0pter0.github.io/xlx250r-1986/#carburador) &nbsp; / &nbsp; [Painel](https://pir0c0pter0.github.io/xlx250r-1986/#painel)
+[Tanque](https://pir0c0pter0.github.io/xlx250r-1986/#tanque) &nbsp; / &nbsp; [Motor](https://pir0c0pter0.github.io/xlx250r-1986/#motor) &nbsp; / &nbsp; [Carburador](https://pir0c0pter0.github.io/xlx250r-1986/#carburador) &nbsp; / &nbsp; [Painel](https://pir0c0pter0.github.io/xlx250r-1986/#painel)
 
 </div>
 
@@ -25,7 +25,17 @@
 
 O modelo nasceu de oito fotografias de uma XLX 250 R de 1986 e dos registros de manutenção do carburador. A pintura vermelha e azul, o farol circular com grade, o pedal de partida e o bagageiro tubular seguem a moto fotografada.
 
-A cena foi construída no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **14 MB** de geometria compactada.
+A cena foi construída no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **16 MB** de geometria compactada.
+
+## Tanque e motor RFVC
+
+| [Tanque](https://pir0c0pter0.github.io/xlx250r-1986/#tanque) | [Motor](https://pir0c0pter0.github.io/xlx250r-1986/#motor) |
+| --- | --- |
+| [![Tanque vermelho com faixas azuis e brancas](docs/tanque.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#tanque) | [![Cabeçote RFVC, tubo de óleo e tampa da embreagem](docs/motor.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#motor) |
+
+Em **Tanque**, gire a peça para ver a curva junto ao banco e o encaixe no quadro. Toque em **Explodir** para levantar a tampa, expor o gargalo e separar a torneira de combustível.
+
+Em **Motor**, siga o tubo de óleo até o cabeçote e gire o conjunto para ver a tampa do alternador. Na vista explodida, aproxime os semicárteres para examinar as nervuras e os mancais.
 
 ## Guidão e escapamento
 
@@ -102,14 +112,14 @@ Abra [localhost:8747](http://127.0.0.1:8747/). O modelo público já acompanha o
 | Arquivo | Função |
 | --- | --- |
 | [src/app.js](src/app.js) | Cena Three.js, gestos, seleção de conjuntos e interpolação das posições |
-| [src/views.js](src/views.js) | Quinze vistas, seleção de conjuntos e enquadramento automático |
+| [src/views.js](src/views.js) | Dezesseis vistas, seleção de conjuntos e enquadramento automático |
 | [src/index.html](src/index.html) | Controles e layout responsivo |
 | [tools/exportar.py](tools/exportar.py) | Exportação da cena original no Blender e substituição dos caracteres da placa |
 | [docs/xlx.glb.gz](docs/xlx.glb.gz) | Modelo em glTF binário, compactado com gzip |
 | [tools/build.mjs](tools/build.mjs) | Geração do site estático com esbuild |
 | [test/modelo.test.mjs](test/modelo.test.mjs) | Validação do GLB, dos conjuntos e dos recursos do site |
 
-O exportador registra oito posições por conjunto nos campos extras do glTF. As vistas dos punhos, da ignição, das castanhas, do guidão e do escapamento usam deslocamentos próprios para facilitar a inspeção. O visualizador agrupa as malhas por material dentro de cada conjunto, preservando a seleção e reduzindo o trabalho de desenho. A renderização é atualizada durante a interação, a animação e o redimensionamento da janela.
+O exportador registra oito posições por conjunto nos campos extras do glTF. As vistas do tanque, dos punhos, da ignição, das castanhas, do guidão e do escapamento usam deslocamentos próprios para facilitar a inspeção. O visualizador agrupa as malhas por material dentro de cada conjunto, preservando a seleção e reduzindo o trabalho de desenho. A renderização é atualizada durante a interação, a animação e o redimensionamento da janela.
 
 O GitHub Pages serve a pasta `docs/` da branch `main`. Após alterar `src/`, rode `npm run build` e `npm test` e inclua os arquivos gerados no mesmo commit.
 
