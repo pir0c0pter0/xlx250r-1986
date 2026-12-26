@@ -1,3 +1,5 @@
+import { modes, fitView } from "../src/views.js";
+import { Box3, Vector3, Quaternion } from "three";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -22,7 +24,7 @@ test("131 conjuntos com oito posições e todas as peças presentes", () => {
   assert.equal(groups.length, 131);
   assert.equal(
     groups.reduce((count, g) => count + g.children.length, 0),
-    1822,
+    2277,
   );
   for (const g of groups) {
     const { pose, cat } = g.extras;
@@ -45,7 +47,15 @@ test("a página usa arquivos locais e o pacote compilado", () => {
     readFileSync("src/index.html", "utf8"),
     readFileSync("docs/index.html", "utf8"),
   );
-  for (const name of ["app.js", "moto.webp", "icone.svg", "THIRD-PARTY.txt"])
+  for (const name of [
+    "app.js",
+    "moto.webp",
+    "farol.webp",
+    "explodida.webp",
+    "painel.webp",
+    "icone.svg",
+    "THIRD-PARTY.txt",
+  ])
     assert.ok(readFileSync("docs/" + name).length > 0);
 });
 test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () => {
@@ -68,4 +78,57 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
       .sort(),
     ["Inscrição • B R A S I L", "Inscrição • BR", "Modelo 250R", "Modelo XLX"],
   );
+});
+
+test("oito vistas acessíveis e conjuntos da dianteira", () => {
+  const html = readFileSync("docs/index.html", "utf8");
+  const tabs = Array.from(html.matchAll(/data-view="([^"]+)"/g), (m) => m[1]);
+  assert.deepEqual(
+    tabs,
+    modes.map((m) => m.key),
+  );
+  assert.equal(new Set(tabs).size, 8);
+  const selected = (key) =>
+    groups.filter((g) => modes.find((m) => m.key === key).accept(g.extras));
+  const front = selected("frente");
+  assert.equal(front.length, 32);
+  for (const [key, count] of [
+    ["farol", 5],
+    ["roda", 8],
+    ["garfo", 12],
+  ]) {
+    const subset = selected(key);
+    assert.equal(subset.length, count);
+    assert.ok(subset.every((g) => front.includes(g)));
+  }
+  assert.ok(front.every((g) => !g.extras.gname.includes("traseir")));
+  const rim = selected("roda").find(
+    (g) => g.extras.gname === "Aro e raios • dianteira",
+  );
+  assert.equal(
+    rim.children.filter((i) => /^Raio \d{2}/.test(glb.nodes[i].name)).length,
+    36,
+  );
+});
+
+test("o enquadramento considera a rotação da câmera e a separação das peças visíveis", () => {
+  const group = (x, visible) => ({
+    visible,
+    position: new Vector3(x, 0, 0),
+    children: [
+      {
+        geometry: {
+          boundingBox: new Box3(new Vector3(-1, -2, -3), new Vector3(1, 2, 3)),
+        },
+      },
+    ],
+  });
+  const center = new Vector3();
+  const [w, h] = fitView(
+    [group(-1, true), group(5, true), group(80, false)],
+    new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), Math.PI / 2),
+    center,
+  );
+  assert.ok(center.distanceTo(new Vector3(2, 0, 0)) < 1e-6);
+  assert.ok(w >= 4 && w < 5 && h >= 8 && h < 10);
 });

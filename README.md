@@ -9,7 +9,9 @@
 
 [![Modelo da XLX com banco azul, tanque vermelho e farol circular](docs/moto.webp)](https://pir0c0pter0.github.io/xlx250r-1986/)
 
-**1.822 objetos gráficos** &nbsp; · &nbsp; **131 conjuntos** &nbsp; · &nbsp; **19 coleções de origem**
+**2.277 objetos gráficos** &nbsp; · &nbsp; **131 conjuntos** &nbsp; · &nbsp; **19 coleções de origem**
+
+[Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) &nbsp; / &nbsp; [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol) &nbsp; / &nbsp; [Roda](https://pir0c0pter0.github.io/xlx250r-1986/#roda) &nbsp; / &nbsp; [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo)
 
 [Motor](https://pir0c0pter0.github.io/xlx250r-1986/#motor) &nbsp; / &nbsp; [Carburador](https://pir0c0pter0.github.io/xlx250r-1986/#carburador) &nbsp; / &nbsp; [Painel](https://pir0c0pter0.github.io/xlx250r-1986/#painel)
 
@@ -19,7 +21,13 @@
 
 O modelo nasceu de oito fotografias de uma XLX 250 R de 1986 e dos registros de manutenção do carburador. A pintura vermelha e azul, o farol circular com grade, o pedal de partida e o bagageiro tubular seguem a moto fotografada.
 
-A cena foi construída no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **8 MB** de geometria compactada.
+A cena foi construída no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **10,2 MB** de geometria compactada.
+
+## Dianteira em detalhe
+
+[![Farol circular com duas travessas, máscara vermelha e setas âmbar](docs/farol.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#farol)
+
+A vista [Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) reúne 32 conjuntos. Em [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol), toque em **Explodir** para separar a grade, a óptica, a máscara e os piscas. Em [Roda](https://pir0c0pter0.github.io/xlx250r-1986/#roda), aproxime o cubo para ver os 36 raios e as sapatas do freio a tambor. Em [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo), mova a barra para ver as bengalas, as sanfonas e as molas.
 
 ## Explore a moto
 
@@ -64,6 +72,7 @@ Abra [localhost:8747](http://127.0.0.1:8747/). O modelo público já acompanha o
 | Arquivo | Função |
 | --- | --- |
 | [src/app.js](src/app.js) | Cena Three.js, gestos, seleção de conjuntos e interpolação das posições |
+| [src/views.js](src/views.js) | Oito vistas, seleção de conjuntos e enquadramento automático |
 | [src/index.html](src/index.html) | Controles e layout responsivo |
 | [tools/exportar.py](tools/exportar.py) | Exportação da cena original no Blender e substituição dos caracteres da placa |
 | [docs/xlx.glb.gz](docs/xlx.glb.gz) | Modelo em glTF binário, compactado com gzip |
@@ -76,7 +85,7 @@ O GitHub Pages serve a pasta `docs/` da branch `main`. Após alterar `src/`, rod
 
 ## Referências e limites
 
-A modelagem usou as fotos do proprietário, o [manual da família XLX 250 R](https://www.honda.com.br/pos-venda/sites/customer_service_motos/files/manuais/XLX%20250R%201991.pdf), o [catálogo da versão brasileira de 1986](https://www.moto-pecas-honda.com/honda-motociclos/250-MOTO/XL/1986/XLX250R_86/21845) e o [histórico da carburação dupla](https://www.motosclassicas80.com.br/2015/11/27/a-xlx250r-de-2-carburadores/).
+A modelagem usou as fotos do proprietário, o [manual da família XLX 250 R](https://www.honda.com.br/pos-venda/sites/customer_service_motos/files/manuais/XLX%20250R%201991.pdf), o [catálogo da versão brasileira de 1986](https://www.moto-pecas-honda.com/honda-motociclos/250-MOTO/XL/1986/XLX250R_86/21845), as [pranchas de peças da XLX 250 R](https://www.motosclassicas80.com.br/wp-content/uploads/simple-file-list/Catalogos-de-Pecas/Honda/XLX250R.pdf) e o [histórico da carburação dupla](https://www.motosclassicas80.com.br/2015/11/27/a-xlx250r-de-2-carburadores/).
 
 A versão pública usa uma placa fictícia. As fotografias originais e o arquivo de trabalho do proprietário permanecem privados. Alguns componentes internos e fixações são aproximações. A contagem de objetos inclui inscrições, acabamentos e elementos repetidos. A vista explodida é ilustrativa e não define medidas de fabricação nem uma sequência de reparo.
 

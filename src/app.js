@@ -1,3 +1,4 @@
+import { modes, fitView } from "./views.js";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -63,7 +64,7 @@ async function init() {
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = -0.01;
   scene.add(shadow);
-  const req = await fetch("./xlx.glb.gz");
+  const req = await fetch("./xlx.glb.gz?v=frente1");
   if (!req.ok) throw Error("GLB " + req.status);
   const packed = new Uint8Array(await req.arrayBuffer());
   $("progress").textContent = "Organizando os conjuntos…";
@@ -85,9 +86,15 @@ async function init() {
         metalness: Math.min(0.85, m.metalness),
         side: T.DoubleSide,
       });
-      if (/prismático/.test(n.name)) {
-        n.metalness = 0.57;
-        n.roughness = 0.18;
+      if (
+        /Vidro prismático|Policarbonato âmbar|Quartzo da lâmpada/.test(n.name)
+      ) {
+        n.transparent = true;
+        n.opacity = n.name.includes("âmbar") ? 0.4 : 0.3;
+        n.depthWrite = false;
+        n.side = T.FrontSide;
+        n.metalness = 0.13;
+        n.roughness = 0.13;
       }
       if (/vermelho|azul|vinil/i.test(n.name)) {
         n.color.multiplyScalar(0.84);
@@ -123,38 +130,11 @@ async function init() {
       g.add(obj);
       if (geos.length > 1) geos.forEach((k) => k.dispose());
     }
-    g.bounds = new T.Box3().setFromObject(g);
     groups.push(g);
     scene.add(g);
   }
   gltf.scene.clear();
   if (groups.length !== 131) throw Error("Conjuntos " + groups.length);
-  const modes = [
-    {
-      accept: (u) => true,
-      dir: [0.29, 0.175, 1],
-      end: [0.63, 0.35, 1],
-      frames: [0, 1, 2, 3],
-    },
-    {
-      accept: (u) => u.cat >= 13 && u.cat <= 16,
-      dir: [0.46, 0.18, 1],
-      end: [0.63, 0.35, 1],
-      frames: [0, 4],
-    },
-    {
-      accept: (u) => u.cat === 17,
-      dir: [-1, 0.22, 0.31],
-      end: [-1, 0.23, 0.18],
-      frames: [0, 5],
-    },
-    {
-      accept: (u) => u.gname === "Painel",
-      dir: [-0.66, 0.82, 0.015],
-      end: [-0.66, 0.82, 0.015],
-      frames: [0],
-    },
-  ];
   let mode = 0,
     selected = null,
     solo = false,
@@ -162,7 +142,7 @@ async function init() {
     animation = 0,
     base = V(),
     span = 2.4,
-    ready = false,
+    height = 1.8,
     renderId = 0;
   function draw() {
     if (!renderId)
@@ -177,7 +157,7 @@ async function init() {
       h = stage.clientHeight;
     if (!h || !w) return;
     const a = w / h,
-      wide = Math.max(span, span * 0.747 * a);
+      wide = Math.max(span, height * a);
     cam.top = wide / (2 * a);
     cam.bottom = -cam.top;
     cam.right = wide / 2;
@@ -194,6 +174,9 @@ async function init() {
     if (solo) dir.copy(cam.position).sub(orbit.target).normalize();
     if (!solo && mode === 3) cam.up.set(0.8, 0.6, 0);
     else cam.up.set(0, 1, 0);
+    cam.position.copy(dir);
+    cam.lookAt(0, 0, 0);
+    [span, height] = fitView(groups, cam.quaternion, base);
     cam.position.copy(base).addScaledVector(dir, 12);
     cam.zoom = 1;
     cam.updateProjectionMatrix();
@@ -203,7 +186,6 @@ async function init() {
   }
   function paint(updateView = true) {
     const m = modes[mode],
-      box = new T.Box3(),
       k = m.frames,
       r = spread * (k.length - 1),
       a = Math.floor(r),
@@ -230,23 +212,9 @@ async function init() {
         }
         g.position.addScaledVector(offset, -spread);
       }
-      box.union(g.bounds.clone().translate(g.position));
     }
     shadow.visible = !solo && mode === 0 && spread < 0.16;
     shadow.material.opacity = 1 - spread / 0.16;
-    box.getCenter(base);
-    const size = box.getSize(V());
-    span = solo
-      ? Math.max(0.08, size.length() * 1.43)
-      : Math.max(size.x * 1.11, size.y * 1.54, size.z * 1.19);
-    if (mode === 0) {
-      span = 2.48 + spread * 2.85 + Math.sin(Math.PI * spread) * 0.32;
-      if (spread > 0.66) span += (0.39 * (spread - 0.66)) / 0.34;
-    }
-    if (mode === 1) span = 0.62 + spread * 1.63;
-    if (mode === 2) span = 0.263 + spread * 0.436;
-    if (mode === 3 && !solo) span = 0.415;
-    if (solo) span = Math.max(0.075, size.length() * 1.31);
     bar.value = Math.round(100 * spread);
     $("value").value = bar.value + "%";
     $("toggle").textContent = spread > 0.5 ? "Montar" : "Explodir";
@@ -272,10 +240,23 @@ async function init() {
     mode = m;
     spread = 0;
     showSelection(null);
-    buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === m));
+    buttons.forEach((b) =>
+      b.setAttribute("aria-pressed", b.dataset.view === modes[m].key),
+    );
     paint();
   }
-  buttons.forEach((b, i) => (b.onclick = () => setMode(i)));
+  const viewIndex = (key) =>
+    Math.max(
+      0,
+      modes.findIndex((m) => m.key === key),
+    );
+  for (const button of buttons) {
+    button.onclick = () => {
+      const key = button.dataset.view;
+      history.replaceState(null, "", "#" + key);
+      setMode(viewIndex(key));
+    };
+  }
   $("reset").onclick = () => {
     animation++;
     solo = false;
@@ -355,10 +336,9 @@ async function init() {
     showSelection(hit?.object.parent || null);
   });
   new ResizeObserver(resize).observe(stage);
-  const localViews = { moto: 0, motor: 1, carburador: 2, painel: 3 };
   const startView = () => {
     let view = location.hash.slice(1).toLowerCase();
-    setMode(Object.hasOwn(localViews, view) ? localViews[view] : 0);
+    setMode(viewIndex(view));
     if (view === "explodida") {
       spread = 1;
       paint();
@@ -373,6 +353,7 @@ async function init() {
     mode,
     spread,
     groups: groups.length,
+    visible: groups.filter((g) => g.visible).length,
     pieces,
     calls: renderer.info.render.calls,
     xyz: cam.position.toArray(),
