@@ -1,0 +1,8 @@
+node_modules/
+*.blend*
+*.glb
+*.heic
+.DS_Store
+.env*
+*.log
+

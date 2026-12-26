@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4f5f6" />
+    <title>XLX 250 R · 1986</title>
+    <meta
+      name="description"
+      content="Gire a Honda XLX 250 R de 1986 em 3D. Explore o motor, o carburador de corpo duplo e o painel, peça por peça."
+    />
+    <meta property="og:title" content="XLX 250 R • 1986 em 3D" />
+    <meta
+      property="og:description"
+      content="Uma Honda brasileira em 131 conjuntos. Gire, aproxime e explore a vista explodida no navegador."
+    />
+    <meta
+      property="og:image"
+      content="https://pir0c0pter0.github.io/xlx250r-1986/moto.webp"
+    />
+    <meta
+      property="og:url"
+      content="https://pir0c0pter0.github.io/xlx250r-1986/"
+    />
+    <link rel="icon" href="./icone.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+        user-select: none;
+        color: #18202c;
+        font-family: system-ui, sans-serif;
+        background: #f3f5f7;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right)
+          env(safe-area-inset-bottom) env(safe-area-inset-left);
+      }
+      header,
+      .row,
+      .line,
+      .tools,
+      .sel {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        padding: 15px 17px;
+        justify-content: space-between;
+      }
+      header b {
+        font-size: 23px;
+        font-style: italic;
+        letter-spacing: -1px;
+        font-weight: 950;
+      }
+      header small {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 2px;
+        font-weight: 750;
+        margin-left: 1px;
+        color: #5c6977;
+      }
+      header i {
+        display: inline-block;
+        width: 7px;
+        height: 16px;
+        transform: skew(-26deg);
+        background: #e82935;
+        box-shadow:
+          10px 0 #e82935,
+          20px 0 #18377d;
+        margin: 0 27px 0 4px;
+      }
+      button {
+        color: inherit;
+        background: white;
+        border: 0;
+        cursor: pointer;
+        touch-action: manipulation;
+        font: 650 14px system-ui;
+        border-radius: 13px;
+        padding: 0 13px;
+        height: 43px;
+        white-space: nowrap;
+      }
+      button:active {
+        transform: scale(0.96);
+      }
+      button:disabled {
+        opacity: 0.45;
+      }
+      .tools {
+        gap: 7px;
+      }
+      .tools button,
+      .icon {
+        display: grid;
+        place-items: center;
+        padding: 0;
+        width: 43px;
+        box-shadow: 0 1px 5px #1c294113;
+      }
+      svg {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.85;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      main {
+        position: relative;
+        min-height: 0;
+        flex: 1;
+        touch-action: none;
+        overflow: hidden;
+        background: radial-gradient(ellipse at center, #fff 0%, #f3f5f7 76%);
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        outline: none;
+        touch-action: none;
+      }
+      #load {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+        padding: 30px;
+        color: #58697c;
+      }
+      #tip {
+        font-size: 12px;
+        color: #546071;
+        text-align: center;
+        margin: 0 3px 13px;
+      }
+      footer {
+        margin: 0 auto 12px;
+        width: min(640px, calc(100% - 24px));
+      }
+      .dock {
+        border-radius: 22px;
+        background: white;
+        box-shadow: 0 6px 26px #12264f10;
+        padding: 12px 12px 13px;
+      }
+      .row {
+        gap: 2px;
+        background: #eff1f5;
+        border-radius: 14px;
+        padding: 3px;
+      }
+      .row button {
+        flex: auto;
+        padding: 0 6px;
+        background: none;
+        color: #596677;
+        font-size: clamp(11px, 3.35vw, 14px);
+        height: 39px;
+      }
+      .row button[aria-pressed="true"] {
+        color: #fff;
+        background: #183571;
+        box-shadow: 0 2px 5px #10205229;
+      }
+      .line {
+        justify-content: space-between;
+        gap: 12px;
+        margin: 12px 3px 0;
+      }
+      .line label {
+        font-weight: 680;
+        font-size: 14px;
+      }
+      .line output {
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+        font-size: 13px;
+        color: #68758b;
+        margin-left: 5px;
+      }
+      input {
+        accent-color: #e32735;
+        width: 100%;
+        height: 30px;
+        margin: 0;
+        touch-action: none;
+      }
+      .bar {
+        flex: 1;
+        min-width: 0;
+      }
+      #toggle {
+        background: #d91e30;
+        color: white;
+        min-width: 98px;
+      }
+      .sel {
+        position: absolute;
+        left: 50%;
+        bottom: 6px;
+        transform: translateX(-50%);
+        padding: 5px 6px 5px 12px;
+        box-shadow: 0 3px 18px #14275020;
+        background: #fff;
+        border-radius: 18px;
+        max-width: 95%;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        width: max-content;
+      }
+      .sel span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .sel button {
+        height: 38px;
+        background: #edf1f8;
+        color: #15326c;
+        padding: 0 10px;
+      }
+      .sel button:last-child {
+        background: none;
+        padding: 5px;
+        width: 32px;
+        font-size: 22px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (orientation: landscape) and (max-height: 600px) {
+        header {
+          position: absolute;
+          z-index: 3;
+          inset: 0 0 auto;
+          pointer-events: none;
+          padding: 8px 15px;
+        }
+        header .tools {
+          pointer-events: auto;
+        }
+        header b {
+          font-size: 18px;
+        }
+        header small {
+          font-size: 9px;
+        }
+        #tip {
+          display: none;
+        }
+        footer {
+          margin-bottom: 5px;
+          width: min(890px, 98%);
+        }
+        .dock {
+          display: flex;
+          gap: 13px;
+          padding: 5px 8px;
+          border-radius: 16px;
+        }
+        .row {
+          flex: 1;
+        }
+        .line {
+          width: 42%;
+          margin: 0;
+        }
+        .line label {
+          font-size: 12px;
+        }
+        .line output {
+          font-size: 11px;
+        }
+        input {
+          height: 22px;
+        }
+        .row button {
+          font-size: 12px;
+        }
+        .sel {
+          bottom: 3px;
+          left: 10px;
+          transform: none;
+        }
+      }
+
+      .tools a {
+        color: #243447;
+        display: grid;
+        place-items: center;
+        height: 43px;
+        width: 43px;
+        background: white;
+        border-radius: 13px;
+        box-shadow: 0 1px 5px #1c294113;
+      }
+      #load {
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        background: radial-gradient(ellipse at center, #fff, #f3f5f7 76%);
+      }
+      #load img {
+        max-width: min(80%, 520px);
+        max-height: 55%;
+        object-fit: contain;
+        border-radius: 18px;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #2c67bc;
+        outline-offset: 3px;
+      }
+      @media (min-width: 800px) and (min-height: 601px) {
+        header {
+          padding: 22px 30px;
+        }
+        footer {
+          margin-bottom: 25px;
+        }
+        header b {
+          font-size: 27px;
+        }
+        .dock {
+          padding: 14px 20px;
+        }
+        #tip {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 380px) {
+        .tools {
+          gap: 4px;
+        }
+        .tools a,
+        .tools button {
+          width: 38px;
+          height: 38px;
+        }
+        header {
+          padding: 12px;
+        }
+        .row button {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <b><i></i>XLX 250 R</b><small>HONDA &nbsp; / &nbsp; 1986</small>
+      </div>
+      <div class="tools">
+        <a
+          id="repo"
+          aria-label="Código e guia no GitHub"
+          title="Código e guia no GitHub"
+          target="_blank"
+          rel="noopener"
+          href="https://github.com/pir0c0pter0/xlx250r-1986"
+          ><svg viewBox="0 0 24 24">
+            <path
+              d="M9 22v-3.8c-4.3 1.2-4.3-1.9-6-2.5M15 22v-4a3.4 3.4 0 0 0-1-2.5c3.1-.35 6.4-1.5 6.4-6.9 0-1.5-.5-2.6-1.4-3.5.3-1.1.25-2.2-.15-3.2-1.4-.2-3.2.8-4.1 1.45a15 15 0 0 0-5.6 0C8 2.6 6.4 1.7 5 1.9c-.4 1-.45 2.1-.1 3.2A5 5 0 0 0 3.5 8.6c0 5.4 3.3 6.55 6.4 6.9A3.5 3.5 0 0 0 9 18"
+            /></svg
+        ></a>
+        <button id="reset" aria-label="Recentrar vista">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="7.5" />
+            <path d="M12 2v4m0 12v4M2 12h4m12 0h4" />
+            <circle cx="12" cy="12" r="2" />
+          </svg>
+        </button>
+        <button id="full" aria-label="Tela cheia">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 9V4h5m6 0h5v5M4 15v5h5m11-5v5h-5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="stage">
+      <div id="load" role="status">
+        <img src="./moto.webp" alt="XLX 250 R vermelha e azul" /><span
+          id="progress"
+          >Carregando a moto 3D…</span
+        ><noscript>Ative o JavaScript para usar o visualizador.</noscript>
+      </div>
+      <div class="sel" id="selection" hidden>
+        <span id="part"></span><button id="solo">Isolar</button
+        ><button id="close" aria-label="Fechar">×</button>
+      </div>
+    </main>
+    <footer>
+      <div id="tip">
+        Arraste para girar · Pinça para ampliar · Toque para isolar
+      </div>
+      <div class="dock">
+        <div class="row" id="views">
+          <button aria-pressed="true">Moto</button><button>Motor</button
+          ><button>Carburador</button><button>Painel</button>
+        </div>
+        <div class="line" id="line">
+          <div class="bar">
+            <label for="spread">Vista explodida</label
+            ><output id="value">0%</output
+            ><input
+              id="spread"
+              type="range"
+              value="0"
+              min="0"
+              max="100"
+              step="1"
+            />
+          </div>
+          <button id="toggle">Explodir</button>
+        </div>
+      </div>
+    </footer>
+    <script src="./app.js"></script>
+  </body>
+</html>

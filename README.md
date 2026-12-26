@@ -1,0 +1,84 @@
+<div align="center">
+
+# Honda XLX 250 R · 1986
+
+**Uma volta de 360° pela XLX brasileira de carburação dupla**
+
+[![Abrir o visualizador 3D](https://img.shields.io/badge/Abrir_em_3D-E12836?style=for-the-badge&logo=threedotjs&logoColor=white)](https://pir0c0pter0.github.io/xlx250r-1986/)
+[![Vista explodida](https://img.shields.io/badge/Vista_explodida-173678?style=for-the-badge)](https://pir0c0pter0.github.io/xlx250r-1986/#explodida)
+
+[![Modelo da XLX com banco azul, tanque vermelho e farol circular](docs/moto.webp)](https://pir0c0pter0.github.io/xlx250r-1986/)
+
+**1.822 objetos gráficos** &nbsp; · &nbsp; **131 conjuntos** &nbsp; · &nbsp; **19 coleções de origem**
+
+[Motor](https://pir0c0pter0.github.io/xlx250r-1986/#motor) &nbsp; / &nbsp; [Carburador](https://pir0c0pter0.github.io/xlx250r-1986/#carburador) &nbsp; / &nbsp; [Painel](https://pir0c0pter0.github.io/xlx250r-1986/#painel)
+
+</div>
+
+## Da garagem para a tela
+
+O modelo nasceu de oito fotografias de uma XLX 250 R de 1986 e dos registros de manutenção do carburador. A pintura vermelha e azul, o farol circular com grade, o pedal de partida e o bagageiro tubular seguem a moto fotografada.
+
+A cena foi construída no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **8 MB** de geometria compactada.
+
+## Explore a moto
+
+1. Abra a [vista explodida](https://pir0c0pter0.github.io/xlx250r-1986/#explodida) e gire o modelo para ver onde cada conjunto se encaixa.
+2. Toque em um componente para ler o nome. Escolha **Isolar** para inspecioná-lo e **Voltar** para recuperar o contexto.
+3. Na aba **Carburador**, arraste o controle para separar os dois corpos, as cubas, as boias, os giclês e o acionamento.
+
+[![Conjuntos da moto separados na vista explodida](docs/explodida.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#explodida)
+
+| Ação | Celular ou tablet | Computador |
+| --- | --- | --- |
+| Girar | Arraste com um dedo | Arraste com o botão esquerdo |
+| Ampliar | Faça o gesto de pinça | Use a roda do mouse |
+| Mover | Arraste com dois dedos | Arraste com o botão direito |
+| Identificar | Toque no conjunto | Clique no conjunto |
+| Recentrar | Toque na mira | Clique na mira |
+
+O botão de tela cheia aparece quando o navegador oferece esse recurso. Use um navegador atualizado com **WebGL 2**.
+
+<table>
+<tr><td width="50%"><a href="https://pir0c0pter0.github.io/xlx250r-1986/#carburador"><img alt="Carburador de corpo duplo após a manutenção" src="docs/keihin.webp"></a></td><td width="50%"><a href="https://pir0c0pter0.github.io/xlx250r-1986/#painel"><img alt="Velocímetro, tacômetro e chave de ignição" src="docs/painel.webp"></a></td></tr>
+<tr><td><b>Carburação dupla</b><br>Corpos de alumínio, cubas polidas e mecanismo progressivo.</td><td><b>Painel</b><br>Dois mostradores, escala laranja e indicadores do piloto.</td></tr>
+</table>
+
+## Executar localmente
+
+Use Node.js 22 ou posterior e npm.
+
+```bash
+git clone https://github.com/pir0c0pter0/xlx250r-1986.git
+cd xlx250r-1986
+npm ci
+npm run build
+npm test
+npm start
+```
+
+Abra [localhost:8747](http://127.0.0.1:8747/). O modelo público já acompanha o projeto. Para obter uma cópia GLB utilizável em outros visualizadores, execute `gzip -dc docs/xlx.glb.gz > xlx.glb`. A separação interativa usa os dados de posição lidos pelo site.
+
+## Como funciona
+
+| Arquivo | Função |
+| --- | --- |
+| [src/app.js](src/app.js) | Cena Three.js, gestos, seleção de conjuntos e interpolação das posições |
+| [src/index.html](src/index.html) | Controles e layout responsivo |
+| [tools/exportar.py](tools/exportar.py) | Exportação da cena original no Blender e substituição dos caracteres da placa |
+| [docs/xlx.glb.gz](docs/xlx.glb.gz) | Modelo em glTF binário, compactado com gzip |
+| [tools/build.mjs](tools/build.mjs) | Geração do site estático com esbuild |
+| [test/modelo.test.mjs](test/modelo.test.mjs) | Validação do GLB, dos conjuntos e dos recursos do site |
+
+O exportador registra oito posições por conjunto nos campos extras do glTF. O visualizador agrupa as malhas por material dentro de cada conjunto, preservando a seleção e reduzindo o trabalho de desenho. A renderização é atualizada durante a interação, a animação e o redimensionamento da janela.
+
+O GitHub Pages serve a pasta `docs/` da branch `main`. Após alterar `src/`, rode `npm run build` e `npm test` e inclua os arquivos gerados no mesmo commit.
+
+## Referências e limites
+
+A modelagem usou as fotos do proprietário, o [manual da família XLX 250 R](https://www.honda.com.br/pos-venda/sites/customer_service_motos/files/manuais/XLX%20250R%201991.pdf), o [catálogo da versão brasileira de 1986](https://www.moto-pecas-honda.com/honda-motociclos/250-MOTO/XL/1986/XLX250R_86/21845) e o [histórico da carburação dupla](https://www.motosclassicas80.com.br/2015/11/27/a-xlx250r-de-2-carburadores/).
+
+A versão pública usa uma placa fictícia. As fotografias originais e o arquivo de trabalho do proprietário permanecem privados. Alguns componentes internos e fixações são aproximações. A contagem de objetos inclui inscrições, acabamentos e elementos repetidos. A vista explodida é ilustrativa e não define medidas de fabricação nem uma sequência de reparo.
+
+Projeto independente, sem vínculo oficial com a Honda. Consulte as [licenças das bibliotecas](docs/THIRD-PARTY.txt).
+
