@@ -9,7 +9,9 @@
 
 [![Modelo da XLX com banco azul, tanque vermelho e farol circular](docs/moto.webp)](https://pir0c0pter0.github.io/xlx250r-1986/)
 
-**2.277 objetos gráficos** &nbsp; · &nbsp; **131 conjuntos** &nbsp; · &nbsp; **19 coleções de origem**
+**2.566 objetos gráficos** &nbsp; · &nbsp; **136 conjuntos** &nbsp; · &nbsp; **19 coleções de origem**
+
+[Guidão](https://pir0c0pter0.github.io/xlx250r-1986/#guidao) &nbsp; / &nbsp; [Escapamento](https://pir0c0pter0.github.io/xlx250r-1986/#escapamento)
 
 [Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) &nbsp; / &nbsp; [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol) &nbsp; / &nbsp; [Roda](https://pir0c0pter0.github.io/xlx250r-1986/#roda) &nbsp; / &nbsp; [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo)
 
@@ -21,13 +23,31 @@
 
 O modelo nasceu de oito fotografias de uma XLX 250 R de 1986 e dos registros de manutenção do carburador. A pintura vermelha e azul, o farol circular com grade, o pedal de partida e o bagageiro tubular seguem a moto fotografada.
 
-A cena foi construída no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **10,2 MB** de geometria compactada.
+A cena foi construída no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **12,7 MB** de geometria compactada.
+
+## Guidão e escapamento
+
+[![Vista do piloto com retrovisores, manetes e comandos](docs/guidao.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#guidao)
+
+Em [Guidão](https://pir0c0pter0.github.io/xlx250r-1986/#guidao), toque em **Explodir** para separar os nove conjuntos. Isole uma manopla para ver a textura da borracha ou aproxime o suporte de um manete para examinar o pivô e o regulador do cabo.
+
+| Comutador esquerdo e embreagem | Acelerador e freio dianteiro |
+| --- | --- |
+| [![Interruptores de luz, pisca e buzina](docs/esquerda.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#guidao) | [![Interruptor vermelho e manopla direita](docs/direita.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#guidao) |
+
+[![Trajeto dos dois coletores até o silencioso](docs/escape.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#escapamento)
+
+Em [Escape](https://pir0c0pter0.github.io/xlx250r-1986/#escapamento), mova a barra para retirar os dois protetores e separar os coletores, o tubo intermediário e o silencioso. Gire a vista para observar os furos nas chapas e o interior da ponteira.
+
+| Saída do cabeçote | Silencioso e ponteira |
+| --- | --- |
+| [![Curvas e protetor dianteiro perfurado](docs/coletor.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#escapamento) | [![Borda da ponteira e protetor traseiro](docs/ponteira.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#escapamento) |
 
 ## Dianteira em detalhe
 
 [![Farol circular com duas travessas, máscara vermelha e setas âmbar](docs/farol.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#farol)
 
-A vista [Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) reúne 32 conjuntos. Em [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol), toque em **Explodir** para separar a grade, a óptica, a máscara e os piscas. Em [Roda](https://pir0c0pter0.github.io/xlx250r-1986/#roda), aproxime o cubo para ver os 36 raios e as sapatas do freio a tambor. Em [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo), mova a barra para ver as bengalas, as sanfonas e as molas.
+A vista [Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) reúne 36 conjuntos. Em [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol), toque em **Explodir** para separar a grade, a óptica, a máscara e os piscas. Em [Roda](https://pir0c0pter0.github.io/xlx250r-1986/#roda), aproxime o cubo para ver os 36 raios e as sapatas do freio a tambor. Em [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo), mova a barra para ver as bengalas, as sanfonas e as molas.
 
 ## Explore a moto
 
@@ -72,20 +92,22 @@ Abra [localhost:8747](http://127.0.0.1:8747/). O modelo público já acompanha o
 | Arquivo | Função |
 | --- | --- |
 | [src/app.js](src/app.js) | Cena Three.js, gestos, seleção de conjuntos e interpolação das posições |
-| [src/views.js](src/views.js) | Oito vistas, seleção de conjuntos e enquadramento automático |
+| [src/views.js](src/views.js) | Dez vistas, seleção de conjuntos e enquadramento automático |
 | [src/index.html](src/index.html) | Controles e layout responsivo |
 | [tools/exportar.py](tools/exportar.py) | Exportação da cena original no Blender e substituição dos caracteres da placa |
 | [docs/xlx.glb.gz](docs/xlx.glb.gz) | Modelo em glTF binário, compactado com gzip |
 | [tools/build.mjs](tools/build.mjs) | Geração do site estático com esbuild |
 | [test/modelo.test.mjs](test/modelo.test.mjs) | Validação do GLB, dos conjuntos e dos recursos do site |
 
-O exportador registra oito posições por conjunto nos campos extras do glTF. O visualizador agrupa as malhas por material dentro de cada conjunto, preservando a seleção e reduzindo o trabalho de desenho. A renderização é atualizada durante a interação, a animação e o redimensionamento da janela.
+O exportador registra oito posições por conjunto nos campos extras do glTF. As vistas do guidão e do escapamento usam deslocamentos próprios para facilitar a inspeção. O visualizador agrupa as malhas por material dentro de cada conjunto, preservando a seleção e reduzindo o trabalho de desenho. A renderização é atualizada durante a interação, a animação e o redimensionamento da janela.
 
 O GitHub Pages serve a pasta `docs/` da branch `main`. Após alterar `src/`, rode `npm run build` e `npm test` e inclua os arquivos gerados no mesmo commit.
 
 ## Referências e limites
 
 A modelagem usou as fotos do proprietário, o [manual da família XLX 250 R](https://www.honda.com.br/pos-venda/sites/customer_service_motos/files/manuais/XLX%20250R%201991.pdf), o [catálogo da versão brasileira de 1986](https://www.moto-pecas-honda.com/honda-motociclos/250-MOTO/XL/1986/XLX250R_86/21845), as [pranchas de peças da XLX 250 R](https://www.motosclassicas80.com.br/wp-content/uploads/simple-file-list/Catalogos-de-Pecas/Honda/XLX250R.pdf) e o [histórico da carburação dupla](https://www.motosclassicas80.com.br/2015/11/27/a-xlx250r-de-2-carburadores/).
+
+Para os comandos e o escape, as referências incluem o [manual de 1987](https://www.motosclassicas80.com.br/wp-content/uploads/simple-file-list/Manuais-do-Proprietario/Honda/XLX-250R-1987.pdf#page=19) e fotos de peças de reposição do [guidão](https://www.manolomotos.com.br/guidao-modelo-original-xlr-250-xlx-250), do [manete de freio](https://www.unifort.com.br/index.php/product/manete-freio-xlrxlxxlsbros-150-tambor-5008401002-1) e do [silencioso](https://www.manolomotos.com.br/escapamento-fortuna-silencioso-modelo-original-xlx-250). As peças de reposição serviram de referência visual e podem diferir das originais de 1986.
 
 A versão pública usa uma placa fictícia. As fotografias originais e o arquivo de trabalho do proprietário permanecem privados. Alguns componentes internos e fixações são aproximações. A contagem de objetos inclui inscrições, acabamentos e elementos repetidos. A vista explodida é ilustrativa e não define medidas de fabricação nem uma sequência de reparo.
 

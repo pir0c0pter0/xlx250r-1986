@@ -64,7 +64,7 @@ async function init() {
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = -0.01;
   scene.add(shadow);
-  const req = await fetch("./xlx.glb.gz?v=frente1");
+  const req = await fetch("./xlx.glb.gz?v=ge1");
   if (!req.ok) throw Error("GLB " + req.status);
   const packed = new Uint8Array(await req.arrayBuffer());
   $("progress").textContent = "Organizando os conjuntos…";
@@ -134,7 +134,7 @@ async function init() {
     scene.add(g);
   }
   gltf.scene.clear();
-  if (groups.length !== 131) throw Error("Conjuntos " + groups.length);
+  if (groups.length !== 136) throw Error("Conjuntos " + groups.length);
   let mode = 0,
     selected = null,
     solo = false,
@@ -202,6 +202,8 @@ async function init() {
       g.position
         .fromArray(poses, k[a] * 3)
         .lerp(V().fromArray(poses, k[b] * 3), mix);
+      if (m.offsets)
+        g.position.addScaledVector(V(...m.offsets[g.name]), spread);
       if (mode === 1 || mode === 2) {
         const offset = mode === 1 ? V(0, -1.34, 0) : V(-0.95, -1.4, 0.18);
         if (mode === 2) {
@@ -221,10 +223,18 @@ async function init() {
     if (updateView) home();
     else draw();
   }
+  const labels = {
+    "Retrovisor -1": "Retrovisor direito",
+    "Retrovisor 1": "Retrovisor esquerdo",
+    "Comandos manuais -1": "Manete de freio",
+    "Comandos manuais 1": "Manete de embreagem",
+    "Curva de escape -1": "Coletor superior",
+    "Curva de escape 1": "Coletor inferior",
+  };
   function showSelection(g) {
     selected = g;
     $("selection").hidden = !g;
-    if (g) $("part").textContent = g.name;
+    if (g) $("part").textContent = labels[g.name] ?? g.name;
     $("solo").textContent = solo ? "Voltar" : "Isolar";
     $("line").hidden = solo || mode === 3;
   }
@@ -338,7 +348,7 @@ async function init() {
   new ResizeObserver(resize).observe(stage);
   const startView = () => {
     let view = location.hash.slice(1).toLowerCase();
-    setMode(viewIndex(view));
+    setMode(viewIndex(view === "escape" ? "escapamento" : view));
     if (view === "explodida") {
       spread = 1;
       paint();

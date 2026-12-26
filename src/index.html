@@ -10,12 +10,12 @@
     <title>XLX 250 R · 1986</title>
     <meta
       name="description"
-      content="Gire a Honda XLX 250 R de 1986 em 3D. Explore a dianteira, o farol, o garfo, a roda, o motor, o carburador e o painel em vista explodida."
+      content="Gire a Honda XLX 250 R de 1986 em 3D. Explore o guidão, o escapamento, a dianteira, o motor e o carburador em vista explodida."
     />
     <meta property="og:title" content="XLX 250 R • 1986 em 3D" />
     <meta
       property="og:description"
-      content="Uma Honda brasileira em 131 conjuntos. Gire, aproxime e explore a vista explodida no navegador."
+      content="Uma Honda brasileira em 136 conjuntos. Gire, aproxime e explore a vista explodida no navegador."
     />
     <meta
       property="og:image"
@@ -167,7 +167,7 @@
       }
       .row {
         display: grid;
-        grid-template-columns: 0.9fr 1.55fr 1.35fr 0.95fr;
+        grid-template-columns: 0.9fr 1.42fr 1.45fr 0.9fr 1.1fr;
         gap: 2px;
         background: #eff1f5;
         border-radius: 14px;
@@ -178,7 +178,7 @@
         padding: 0 2px;
         background: none;
         color: #596677;
-        font-size: clamp(11px, 3.35vw, 14px);
+        font-size: clamp(11px, 3.08vw, 14px);
         height: 39px;
       }
       .row button[aria-pressed="true"] {
@@ -357,6 +357,12 @@
           font-size: 13px;
         }
       }
+      @media (max-width: 380px),
+        (orientation: landscape) and (max-height: 600px) and (max-width: 600px) {
+        [data-view="farol"] span {
+          display: none;
+        }
+      }
       @media (max-width: 380px) {
         .tools {
           gap: 4px;
@@ -440,7 +446,7 @@
     </header>
     <main id="stage">
       <div id="load" role="status">
-        <img src="./moto.webp?v=frente1" alt="XLX 250 R vermelha e azul" /><span
+        <img src="./moto.webp?v=ge1" alt="XLX 250 R vermelha e azul" /><span
           id="progress"
           >Carregando a moto 3D…</span
         ><noscript>Ative o JavaScript para usar o visualizador.</noscript>
@@ -460,10 +466,14 @@
           <button data-view="motor">Motor</button>
           <button data-view="carburador">Carburador</button>
           <button data-view="painel">Painel</button>
+          <button data-view="guidao">Guidão</button>
           <button data-view="frente">Frente</button>
-          <button data-view="farol">Farol e setas</button>
+          <button data-view="farol">Farol<span> e setas</span></button>
           <button data-view="roda">Roda</button>
           <button data-view="garfo">Garfo</button>
+          <button data-view="escapamento" aria-label="Escapamento">
+            Escape
+          </button>
         </div>
         <div class="line" id="line">
           <div class="bar">
@@ -482,6 +492,6 @@
         </div>
       </div>
     </footer>
-    <script src="./app.js?v=frente1"></script>
+    <script src="./app.js?v=ge1"></script>
   </body>
 </html>

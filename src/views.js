@@ -65,6 +65,40 @@ export const modes = [
     end: [0.63, 0.35, 1],
     frames: [0, 2, 3],
   },
+  {
+    key: "guidao",
+    accept: (u) => u.cat === 12 && u.gname !== "Cabos de comando",
+    dir: [-1, 0.69, 0.08],
+    end: [-1, 0.88, 0.03],
+    frames: [0],
+    // Na vista do piloto, a direita corresponde a +Z no glTF.
+    offsets: {
+      Guidão: [0, 0, 0],
+      "Manopla direita": [-0.066, 0.01, 0.35],
+      "Manopla esquerda": [-0.066, 0.01, -0.35],
+      "Interruptores direitos": [-0.044, 0.02, 0.25],
+      "Interruptores esquerdos": [-0.044, 0.02, -0.25],
+      "Comandos manuais -1": [0.1, 0.075, 0.075],
+      "Comandos manuais 1": [0.1, 0.075, -0.075],
+      "Retrovisor -1": [0.03, 0.205, 0.075],
+      "Retrovisor 1": [0.03, 0.205, -0.075],
+    },
+  },
+  {
+    key: "escapamento",
+    accept: (u) => u.cat === 19,
+    dir: [-0.36, 0.19, 1],
+    end: [-0.16, 0.36, 1],
+    frames: [0],
+    offsets: {
+      Silencioso: [-0.2, 0, 0],
+      "Protetor térmico": [-0.2, 0.24, 0.12],
+      "Tubo intermediário": [0, 0, 0],
+      "Curva de escape -1": [0.19, 0.104, 0],
+      "Curva de escape 1": [0.34, -0.106, 0],
+      "Protetor do coletor": [0.19, 0.49, 0.12],
+    },
+  },
 ];
 
 // As malhas já incorporam as transformações locais. Cada conjunto só se desloca.

@@ -20,11 +20,11 @@ test("GLB 2.0 autocontido, sem caminhos privados", () => {
   const names = rear.children.map((i) => glb.nodes[i].name);
   assert.ok(names.includes("Modelo XLX") && names.includes("Modelo 250R"));
 });
-test("131 conjuntos com oito posições e todas as peças presentes", () => {
-  assert.equal(groups.length, 131);
+test("136 conjuntos com oito posições e todas as peças presentes", () => {
+  assert.equal(groups.length, 136);
   assert.equal(
     groups.reduce((count, g) => count + g.children.length, 0),
-    2277,
+    2566,
   );
   for (const g of groups) {
     const { pose, cat } = g.extras;
@@ -51,6 +51,12 @@ test("a página usa arquivos locais e o pacote compilado", () => {
     "app.js",
     "moto.webp",
     "farol.webp",
+    "guidao.webp",
+    "direita.webp",
+    "esquerda.webp",
+    "ponteira.webp",
+    "coletor.webp",
+    "escape.webp",
     "explodida.webp",
     "painel.webp",
     "icone.svg",
@@ -67,7 +73,7 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
     decode(readFileSync("docs/xlx.glb.gz")).buffer,
     "",
   );
-  assert.equal(scene.children.length, 131);
+  assert.equal(scene.children.length, 136);
   const rear = scene.children.find(
     (g) => g.userData.gname === "Para-lama traseiro",
   );
@@ -80,19 +86,20 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
   );
 });
 
-test("oito vistas acessíveis e conjuntos da dianteira", () => {
+test("dez vistas acessíveis e conjuntos da dianteira", () => {
   const html = readFileSync("docs/index.html", "utf8");
-  const tabs = Array.from(html.matchAll(/data-view="([^"]+)"/g), (m) => m[1]);
-  assert.deepEqual(
-    tabs,
-    modes.map((m) => m.key),
+  const tabs = Array.from(
+    html.matchAll(/<button\s+data-view="([^"]+)"/g),
+    (m) => m[1],
   );
-  assert.equal(new Set(tabs).size, 8);
+  assert.deepEqual(tabs.toSorted(), modes.map((m) => m.key).sort());
+  assert.equal(new Set(tabs).size, 10);
   const selected = (key) =>
     groups.filter((g) => modes.find((m) => m.key === key).accept(g.extras));
   const front = selected("frente");
-  assert.equal(front.length, 32);
+  assert.equal(front.length, 36);
   for (const [key, count] of [
+    ["guidao", 9],
     ["farol", 5],
     ["roda", 8],
     ["garfo", 12],
@@ -131,4 +138,22 @@ test("o enquadramento considera a rotação da câmera e a separação das peça
   );
   assert.ok(center.distanceTo(new Vector3(2, 0, 0)) < 1e-6);
   assert.ok(w >= 4 && w < 5 && h >= 8 && h < 10);
+});
+
+test("guidão e escapamento separam cada conjunto com seu próprio deslocamento", () => {
+  for (const [key, count] of [
+    ["guidao", 9],
+    ["escapamento", 6],
+  ]) {
+    const view = modes.find((m) => m.key === key);
+    const names = groups
+      .filter((g) => view.accept(g.extras))
+      .map((g) => g.extras.gname);
+    assert.equal(names.length, count);
+    assert.deepEqual(names.sort(), Object.keys(view.offsets).sort());
+    const moves = Object.values(view.offsets);
+    assert.ok(moves.every((v) => v.length === 3 && v.every(Number.isFinite)));
+    assert.equal(new Set(moves.map((v) => v.join())).size, count);
+    assert.deepEqual(view.frames, [0]);
+  }
 });
