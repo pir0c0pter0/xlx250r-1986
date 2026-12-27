@@ -21,11 +21,11 @@ test("GLB 2.0 autocontido, sem caminhos privados", () => {
   const names = rear.children.map((i) => glb.nodes[i].name);
   assert.ok(names.includes("Modelo XLX") && names.includes("Modelo 250R"));
 });
-test("158 conjuntos com oito posições e todas as peças presentes", () => {
-  assert.equal(groups.length, 158);
+test("164 conjuntos com oito posições e todas as peças presentes", () => {
+  assert.equal(groups.length, 164);
   assert.equal(
     groups.reduce((count, g) => count + g.children.length, 0),
-    5435,
+    5535,
   );
   for (const g of groups) {
     const { pose, cat } = g.extras;
@@ -63,6 +63,7 @@ test("a página usa arquivos locais e o pacote compilado", () => {
     "magneto.webp",
     "topo.webp",
     "farol.webp",
+    "eletrica.webp",
     "guidao.webp",
     "ignicao.webp",
     "fixadores.webp",
@@ -87,9 +88,9 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
     decode(readFileSync("docs/xlx.glb.gz")).buffer,
     "",
   );
-  assert.equal(scene.children.length, 158);
+  assert.equal(scene.children.length, 164);
   const objects = scene.children.flatMap((group) => group.children);
-  assert.equal(objects.length, 5435);
+  assert.equal(objects.length, 5535);
   assert.ok(objects.every((object) => object.userData.part));
   const rear = scene.children.find(
     (g) => g.userData.gname === "Para-lama traseiro",
@@ -103,18 +104,18 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
   );
 });
 
-test("30 vistas acessíveis e conjuntos da dianteira", () => {
+test("33 vistas acessíveis e conjuntos da dianteira", () => {
   const html = readFileSync("docs/index.html", "utf8");
   const tabs = Array.from(
     html.matchAll(/<button\s+data-view="([^"]+)"/g),
     (m) => m[1],
   );
   assert.deepEqual(tabs.toSorted(), modes.map((m) => m.key).sort());
-  assert.equal(new Set(tabs).size, 30);
+  assert.equal(new Set(tabs).size, 33);
   const selected = (key) =>
     groups.filter((g) => modes.find((m) => m.key === key).accept(g.extras));
   const front = selected("frente");
-  assert.equal(front.length, 44);
+  assert.equal(front.length, 50);
   for (const [key, count] of [
     ["guidao", 15],
     ["esquerdo", 3],
@@ -123,9 +124,12 @@ test("30 vistas acessíveis e conjuntos da dianteira", () => {
     ["fixadores", 2],
     ["chave", 1],
     ["painel", 3],
-    ["farol", 5],
+    ["farol", 11],
+    ["eletrica", 6],
+    ["buzina", 2],
+    ["fusiveis", 3],
     ["roda", 8],
-    ["garfo", 12],
+    ["garfo", 18],
   ]) {
     const subset = selected(key);
     assert.equal(subset.length, count);
@@ -364,4 +368,40 @@ test("o desenho respeita os limites de pixels durante os gestos e em repouso", (
     assert.ok(move ** 2 * w * h <= 850001 && rest ** 2 * w * h <= 3200001);
   }
   assert.ok(pixelRatio(390, 844, 3, false) > pixelRatio(390, 844, 3, true));
+});
+
+test("buzina com oito aberturas e caixa com tampa independente sob a óptica", () => {
+  const part = (group, prefix) => {
+    const items = partsOf(group, prefix);
+    assert.equal(items.length, 1, prefix);
+    return items[0];
+  };
+  const face = part("Grade da buzina", "Calota da buzina");
+  const button = part("Grade da buzina", "Botão central dourado");
+  const lid = part("Tampa dos fusíveis", "Tampa HONDA");
+  const lens = part("Óptica", "Lente abaulada");
+  const lips = partsOf("Grade da buzina", "Lábio estampado da buzina");
+  assert.equal(lips.length, 8);
+  for (const lip of lips) {
+    const radius = Math.hypot(
+      ...lip.translation.map((v, i) => v - face.translation[i]),
+    );
+    assert.ok(radius > 0.016 && radius < 0.019);
+  }
+  assert.equal(new Set(lips.map((n) => n.translation.join())).size, 8);
+  assert.ok(button.translation[2] < 0 && lid.translation[2] > 0);
+  for (const item of [button, lid])
+    assert.ok(item.translation[1] < lens.translation[1]);
+  part("Tampa dos fusíveis", "Inscrição • HONDA");
+  part("Caixa de fusíveis", "Chicote da caixa de fusíveis");
+  assert.equal(partsOf("Fusíveis", "Cartucho de fusível").length, 2);
+  assert.equal(partsOf("Ignição e regulador", "Buzina").length, 0);
+  assert.equal(partsOf("Mesas do garfo", "Nervura da buzina").length, 0);
+  for (const key of ["buzina", "fusiveis", "eletrica"]) {
+    const mode = modes.find((v) => v.key === key);
+    assert.equal(
+      new Set(Object.values(mode.offsets).map((pos) => pos.join())).size,
+      Object.keys(mode.offsets).length,
+    );
+  }
 });

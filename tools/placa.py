@@ -40,10 +40,20 @@ def placa_publica():
             bevel.width = esp*.00042
             bevel.segments = 2
 
+        # Uma cena sem placa pode perder o material da faixa ao ser salva.
+        azul = 'Azul royal • grafismo'
+        if azul not in dados.materials:
+            faixa = dados.materials.new(azul)
+            faixa.use_nodes = True
+            tinta = next(n for n in faixa.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+            tinta.inputs['Base Color'].default_value = (0.008023193, 0.074213572, 0.644479692, 1)
+            tinta.inputs['Metallic'].default_value = .26
+            tinta.inputs['Roughness'].default_value = .22
+            tinta.inputs['Coat Weight'].default_value = .33
         branco = 'Branco • esmalte'
         chapa('Borda branca', branco, 201, 173, 4, 0, 0)
         chapa('Placa de exposição', 'Borracha', 195, 167, 1, 0, 2.5)
-        chapa('Faixa superior', 'Azul royal • grafismo', 194, 26, 1, 69, 3.5)
+        chapa('Faixa superior', azul, 194, 26, 1, 69, 3.5)
         for texto, x, y, tam in [('B R A S I L',0,69,16),('BR',-84,-68,13),
                                   ('XLX',0,27,88),('250R',0,-39,88)]:
             campo = tam == 88

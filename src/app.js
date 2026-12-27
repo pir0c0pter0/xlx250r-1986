@@ -31,7 +31,7 @@ async function init() {
   orbit.maxZoom = 48;
   orbit.screenSpacePanning = true;
   const { floor: shadow, key, updateShadow } = studio(renderer, scene);
-  const req = await fetch("./xlx.glb.gz?v=vd2");
+  const req = await fetch("./xlx.glb.gz?v=el1");
   if (!req.ok) throw Error("GLB " + req.status);
   const packed = new Uint8Array(await req.arrayBuffer());
   $("progress").textContent = "Organizando os conjuntos…";
@@ -168,7 +168,7 @@ async function init() {
     scene.add(g);
   }
   gltf.scene.clear();
-  if (groups.length !== 158) throw Error("Conjuntos " + groups.length);
+  if (groups.length !== 164) throw Error("Conjuntos " + groups.length);
   let mode = 0,
     selected = null,
     solo = false,
@@ -334,7 +334,16 @@ async function init() {
     mode = m;
     const engineView = ["motor", "magneto", "rfvc"].includes(modes[m].key);
     $("engine").hidden = !engineView;
-    $("tip").hidden = engineView;
+    const electricView = [
+      "frente",
+      "farol",
+      "garfo",
+      "eletrica",
+      "buzina",
+      "fusiveis",
+    ].includes(modes[m].key);
+    $("electric").hidden = !electricView;
+    $("tip").hidden = engineView || electricView;
     $("clutch").setAttribute("aria-pressed", String(modes[m].key === "motor"));
     lampButton.hidden = !lightModes.includes(modes[m].key);
     setLight(frontModes.includes(modes[m].key));

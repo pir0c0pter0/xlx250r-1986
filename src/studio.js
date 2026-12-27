@@ -133,6 +133,13 @@ export function finish(material) {
   ) {
     m.metalness = 0.53;
     m.envMapIntensity = 1.3;
+  } else if (/^Buzina • (esmalte preto|aço estampado)/.test(name)) {
+    m.color.set(name.includes("esmalte") ? 0x252627 : 0x2e3032);
+    m.metalness = 0.32;
+    m.envMapIntensity = 1.35;
+  } else if (name === "Fusíveis • ABS granulado") {
+    m.color.set(0x3b3c3e);
+    m.roughness = 0.46;
   } else if (name === "Azul • vinil") {
     m.roughness = 0.53;
     m.color.multiplyScalar(0.85);

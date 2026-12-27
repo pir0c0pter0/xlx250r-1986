@@ -15,7 +15,7 @@
     <meta property="og:title" content="XLX 250 R • 1986 em 3D" />
     <meta
       property="og:description"
-      content="Uma Honda brasileira em 158 conjuntos. Gire, aproxime e explore a vista explodida no navegador."
+      content="Uma Honda brasileira em 164 conjuntos. Gire, aproxime e explore a vista explodida no navegador."
     />
     <meta
       property="og:image"
@@ -149,13 +149,13 @@
         padding: 30px;
         color: #58697c;
       }
-      #engine {
+      .subviews {
         display: flex;
         justify-content: center;
         gap: 4px;
         margin: 0 auto 6px;
       }
-      #engine button {
+      .subviews button {
         padding: 6px 12px;
         font-size: 12px;
         color: #183571;
@@ -163,7 +163,7 @@
         border: 1px solid #ccd6e4;
         border-radius: 20px;
       }
-      #engine button[aria-pressed="true"] {
+      .subviews button[aria-pressed="true"] {
         color: white;
         background: #183571;
         border-color: #183571;
@@ -520,7 +520,7 @@
     </header>
     <main id="stage">
       <div id="load" role="status">
-        <img src="./moto.webp?v=vd2" alt="XLX 250 R vermelha e azul" /><span
+        <img src="./moto.webp?v=el1" alt="XLX 250 R vermelha e azul" /><span
           id="progress"
           >Carregando a moto 3D…</span
         ><noscript>Ative o JavaScript para usar o visualizador.</noscript>
@@ -531,7 +531,12 @@
       </div>
     </main>
     <footer>
-      <div id="engine" role="group" aria-label="Vistas do motor" hidden>
+      <div class="subviews" id="electric" role="group" aria-label="Elétrica dianteira" hidden>
+        <button data-view="eletrica">Elétrica</button>
+        <button data-view="buzina">Buzina</button>
+        <button data-view="fusiveis">Fusíveis</button>
+      </div>
+      <div class="subviews" id="engine" role="group" aria-label="Vistas do motor" hidden>
         <button id="clutch">Embreagem</button>
         <button data-view="magneto">Magneto</button>
         <button data-view="rfvc">Cabeçote</button>
@@ -597,6 +602,6 @@
         </div>
       </div>
     </footer>
-    <script src="./app.js?v=vd2"></script>
+    <script src="./app.js?v=el1"></script>
   </body>
 </html>

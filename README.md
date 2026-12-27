@@ -9,7 +9,7 @@
 
 [![Modelo da XLX com banco azul, tanque vermelho e farol circular](docs/moto.webp)](https://pir0c0pter0.github.io/xlx250r-1986/)
 
-**5.435 objetos gráficos** &nbsp; · &nbsp; **158 conjuntos** &nbsp; · &nbsp; **30 vistas interativas**
+**5.535 objetos gráficos** &nbsp; · &nbsp; **164 conjuntos** &nbsp; · &nbsp; **33 vistas interativas**
 
 [Rabeta](https://pir0c0pter0.github.io/xlx250r-1986/#rabeta) &nbsp; / &nbsp; [Lanterna](https://pir0c0pter0.github.io/xlx250r-1986/#lanterna) &nbsp; / &nbsp; [Pisca](https://pir0c0pter0.github.io/xlx250r-1986/#pisca) &nbsp; / &nbsp; [Bagageiro](https://pir0c0pter0.github.io/xlx250r-1986/#bagageiro) &nbsp; / &nbsp; [Lâmpada](https://pir0c0pter0.github.io/xlx250r-1986/#lampada)
 
@@ -31,7 +31,7 @@ O modelo nasceu de oito fotografias de uma XLX 250 R de 1986 e dos registros de 
 
 A volta em vídeo da moto orientou os ajustes no tanque, na grade do farol, no banco, nos pneus e nas pedaleiras. Fotos dos dois lados do motor serviram de referência para o cabeçote RFVC e as tampas laterais.
 
-A cena foi construída em 19 coleções no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **20,9 MB** de geometria compactada.
+A cena foi construída em 19 coleções no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **21,4 MB** de geometria compactada.
 
 ## Rabeta e iluminação
 
@@ -104,9 +104,17 @@ Em [Escape](https://pir0c0pter0.github.io/xlx250r-1986/#escapamento), mova a bar
 
 [![Farol circular com duas travessas, máscara vermelha e setas âmbar](docs/farol.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#farol)
 
+[![Caixa de fusíveis com tampa HONDA e buzina de oito aberturas sob o farol](docs/eletrica.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#eletrica)
+
+Em **Frente**, **Farol e setas** ou **Garfo**, escolha uma das três vistas acima do painel.
+
+- [Elétrica](https://pir0c0pter0.github.io/xlx250r-1986/#eletrica) mostra a caixa e a buzina no suporte comum.
+- [Buzina](https://pir0c0pter0.github.io/xlx250r-1986/#buzina) permite separar a calota de oito aberturas para ver o diafragma e a cápsula.
+- [Fusíveis](https://pir0c0pter0.github.io/xlx250r-1986/#fusiveis) permite retirar a tampa marcada HONDA e separar os cartuchos. A foto de referência mostra a caixa fechada. A disposição interna é ilustrativa.
+
 A grade tem duas divisões verticais acima da travessa superior e duas abaixo da inferior. O centro fica livre. Use **Apagar** e **Acender** em **Moto**, **Frente** ou **Farol e setas** para ver a iluminação da lente.
 
-A vista [Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) reúne 44 conjuntos. Em [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol), toque em **Explodir** para separar a grade, a óptica, a máscara e os piscas. Em [Roda dianteira](https://pir0c0pter0.github.io/xlx250r-1986/#roda), aproxime o cubo para ver os 36 raios e as sapatas do freio a tambor. Em [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo), mova a barra para ver as bengalas, as sanfonas e as molas.
+A vista [Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) reúne 50 conjuntos. Em [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol), toque em **Explodir** para separar a grade, a óptica, a máscara e os piscas. Em [Roda dianteira](https://pir0c0pter0.github.io/xlx250r-1986/#roda), aproxime o cubo para ver os 36 raios e as sapatas do freio a tambor. Em [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo), mova a barra para ver as bengalas, as sanfonas e as molas.
 
 ## Explore a moto
 
@@ -152,7 +160,7 @@ Abra [localhost:8747](http://127.0.0.1:8747/). O modelo público já acompanha o
 | --- | --- |
 | [src/app.js](src/app.js) | Cena Three.js, gestos, seleção de conjuntos e interpolação das posições |
 | [src/studio.js](src/studio.js) | Iluminação, sombras, materiais e resolução adaptativa |
-| [src/views.js](src/views.js) | 30 vistas, seleção de conjuntos e enquadramento automático |
+| [src/views.js](src/views.js) | 33 vistas, seleção de conjuntos e enquadramento automático |
 | [src/index.html](src/index.html) | Controles e layout responsivo |
 | [tools/exportar.py](tools/exportar.py) | Exportação da cena do Blender para a web |
 | [tools/placa.py](tools/placa.py) | Criação da placa fictícia XLX 250R |

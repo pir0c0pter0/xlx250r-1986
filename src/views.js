@@ -1,6 +1,25 @@
 import { Box3, Vector3 } from "three";
 
+const buzina = {
+  Buzina: [0, 0, 0],
+  "Grade da buzina": [0.082, 0.026, 0],
+};
+const fusiveis = {
+  "Caixa de fusíveis": [0, 0, 0],
+  Fusíveis: [0.061, 0.019, 0],
+  "Tampa dos fusíveis": [0.131, 0.039, 0],
+};
+const eletrica = {
+  "Suporte da elétrica": [0, 0, 0],
+  Buzina: [0.064, 0.012, -0.048],
+  "Grade da buzina": [0.134, 0.032, -0.062],
+  "Caixa de fusíveis": [0.056, 0.009, 0.054],
+  Fusíveis: [0.117, 0.027, 0.076],
+  "Tampa dos fusíveis": [0.187, 0.048, 0.099],
+};
+
 const farol = ({ gname }) =>
+  Object.hasOwn(eletrica, gname) ||
   ["Farol e carenagem", "Grade do farol", "Óptica"].includes(gname) ||
   gname.startsWith("Pisca 1 /");
 const garfo = ({ cat, gname }) => cat === 7 || gname === "Para-lama dianteiro";
@@ -255,6 +274,9 @@ export const modes = [
     "Tampa de válvulas": [0.064, 0.24, 0],
     "Vela e cachimbo": [0.121, 0.15, 0.063],
   }),
+  detalhe("eletrica", [1, 0.3, 0.12], [0.64, 0.48, 1], eletrica),
+  detalhe("buzina", [1, 0.38, -0.19], [0.48, 0.47, -1], buzina),
+  detalhe("fusiveis", [1, 0.37, 0.22], [0.51, 0.45, 1], fusiveis),
 ];
 
 // As malhas já incorporam as transformações locais. Cada conjunto só se desloca.
