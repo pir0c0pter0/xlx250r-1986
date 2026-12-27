@@ -482,12 +482,13 @@ test("a oclusão acompanha a ordem de vértices do GLB público e a sombra de co
   assert.ok(ao.some((n, i) => i % 3 && n !== ao[i - (i % 3)]));
 });
 
-test("só Estúdio fica visível e os menus começam abertos", () => {
+test("Estúdio é o único perfil disponível e os menus começam ocultos", () => {
   const html = readFileSync("docs/index.html", "utf8");
   assert.match(html, /id="estudio" aria-pressed="true" disabled>Estúdio</);
   for (const id of ["atual", "natural"])
     assert.match(html, new RegExp('id="' + id + '"[^>]* hidden>'));
-  assert.match(html, /id="menus"[^>]*aria-label="Ocultar menus"[^>]*aria-expanded="true"/);
+  assert.match(html, /<body class="menus-hidden">/);
+  assert.match(html, /id="menus"[^>]*aria-label="Mostrar menus"[^>]*aria-expanded="false"/);
 });
 
 test("a luz Natural preserva o mapa HDR 2:1", async () => {

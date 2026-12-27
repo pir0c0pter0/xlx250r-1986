@@ -148,7 +148,7 @@ A vista [Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) reúne 50 c
 | Identificar | Toque no conjunto | Clique no conjunto |
 | Recentrar | Toque na mira | Clique na mira |
 
-Use o botão de olho no canto superior direito para **ocultar os menus** e ampliar a área da moto. Você pode continuar girando, movendo e ampliando o modelo. Toque no olho de novo para recuperar os controles e a seleção.
+A moto abre com os **menus ocultos**. Toque no olho no canto superior direito para mostrar os controles e selecionar peças. Toque de novo para ocultar os menus. Você pode girar, mover e ampliar a moto com os menus abertos ou fechados.
 
 O botão de tela cheia aparece quando o navegador oferece esse recurso. Use um navegador atualizado com **WebGL 2**.
 
