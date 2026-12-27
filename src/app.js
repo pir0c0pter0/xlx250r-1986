@@ -31,7 +31,7 @@ async function init() {
   orbit.maxZoom = 48;
   orbit.screenSpacePanning = true;
   const { floor: shadow, key, updateShadow } = studio(renderer, scene);
-  const req = await fetch("./xlx.glb.gz?v=ap1");
+  const req = await fetch("./xlx.glb.gz?v=pt1");
   if (!req.ok) throw Error("GLB " + req.status);
   const packed = new Uint8Array(await req.arrayBuffer());
   $("progress").textContent = "Organizando os conjuntos…";
@@ -168,7 +168,7 @@ async function init() {
     scene.add(g);
   }
   gltf.scene.clear();
-  if (groups.length !== 164) throw Error("Conjuntos " + groups.length);
+  if (groups.length !== 170) throw Error("Conjuntos " + groups.length);
   let mode = 0,
     selected = null,
     solo = false,
@@ -256,7 +256,9 @@ async function init() {
     else cam.up.set(0, 1, 0);
     cam.position.copy(dir);
     cam.lookAt(0, 0, 0);
-    [span, height] = fitView(groups, cam.quaternion, base);
+    [span, height] = !solo && m.focus
+      ? m.focus(base, spread)
+      : fitView(groups, cam.quaternion, base);
     cam.position.copy(base).addScaledVector(dir, 12);
     cam.zoom = 1;
     cam.updateProjectionMatrix();
@@ -320,7 +322,7 @@ async function init() {
     if (g) $("part").textContent = labels[g.name] ?? g.name;
     $("solo").textContent = solo ? "Voltar" : "Isolar";
     $("line").hidden =
-      solo || ["painel", "chave", "lampada"].includes(modes[mode].key);
+      solo || (modes[mode].frames.length === 1 && !modes[mode].offsets);
   }
   function clear() {
     let refit = solo;
@@ -343,7 +345,10 @@ async function init() {
       "fusiveis",
     ].includes(modes[m].key);
     $("electric").hidden = !electricView;
-    $("tip").hidden = engineView || electricView;
+    const kickView = ["partida", "encaixe", "ponteira", "instalado"].includes(modes[m].key);
+    $("kick").hidden = !kickView;
+    $("pedalInteiro").setAttribute("aria-pressed", String(modes[m].key === "partida"));
+    $("tip").hidden = engineView || electricView || kickView;
     $("clutch").setAttribute("aria-pressed", String(modes[m].key === "motor"));
     lampButton.hidden = !lightModes.includes(modes[m].key);
     setLight(frontModes.includes(modes[m].key));
@@ -366,6 +371,8 @@ async function init() {
       setMode(viewIndex(key));
     };
   }
+  $("pedalInteiro").onclick = () =>
+    document.querySelector('[data-view="partida"]').click();
   $("clutch").onclick = () =>
     document.querySelector('[data-view="motor"]').click();
   $("reset").onclick = () => {

@@ -10,12 +10,12 @@
     <title>XLX 250 R · 1986</title>
     <meta
       name="description"
-      content="Gire a Honda XLX 250 R de 1986 em 3D. Explore os punhos, a ignição, o guidão, o escapamento, a dianteira, a rabeta, a lanterna, o bagageiro, o tanque, o motor e o carburador em vista explodida."
+      content="Gire a Honda XLX 250 R de 1986 em 3D. Explore os punhos, a ignição, o guidão, o escapamento, a dianteira, a rabeta, a lanterna, o bagageiro, o tanque, o pedal de partida, o motor e o carburador em vista explodida."
     />
     <meta property="og:title" content="XLX 250 R • 1986 em 3D" />
     <meta
       property="og:description"
-      content="Uma Honda brasileira em 164 conjuntos. Gire, aproxime e explore a vista explodida no navegador."
+      content="Uma Honda brasileira em 170 conjuntos. Gire, aproxime e explore a vista explodida no navegador."
     />
     <meta
       property="og:image"
@@ -167,6 +167,14 @@
         color: white;
         background: #183571;
         border-color: #183571;
+      }
+      #kick button, #engine button {
+        padding: 6px clamp(4px, 1.65vw, 12px);
+      }
+      @media (max-width: 380px) {
+        #kick button, #engine button {
+          font-size: 11px;
+        }
       }
       #tip {
         font-size: 12px;
@@ -520,7 +528,7 @@
     </header>
     <main id="stage">
       <div id="load" role="status">
-        <img src="./moto.webp?v=ap1" alt="XLX 250 R vermelha e azul" /><span
+        <img src="./moto.webp?v=pt1" alt="XLX 250 R vermelha e azul" /><span
           id="progress"
           >Carregando a moto 3D…</span
         ><noscript>Ative o JavaScript para usar o visualizador.</noscript>
@@ -540,6 +548,13 @@
         <button id="clutch">Embreagem</button>
         <button data-view="magneto">Magneto</button>
         <button data-view="rfvc">Cabeçote</button>
+        <button data-view="partida">Partida</button>
+      </div>
+      <div class="subviews" id="kick" role="group" aria-label="Pedal de partida" hidden>
+        <button data-view="instalado">Na moto</button>
+        <button data-view="encaixe">Articulação</button>
+        <button data-view="ponteira">Ponteira</button>
+        <button id="pedalInteiro">Pedal</button>
       </div>
       <div id="tip">
         Arraste para girar · Pinça para ampliar · Toque para isolar
@@ -602,6 +617,6 @@
         </div>
       </div>
     </footer>
-    <script src="./app.js?v=ap1"></script>
+    <script src="./app.js?v=pt1"></script>
   </body>
 </html>

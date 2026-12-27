@@ -21,11 +21,11 @@ test("GLB 2.0 autocontido, sem caminhos privados", () => {
   const names = rear.children.map((i) => glb.nodes[i].name);
   assert.ok(names.includes("Modelo XLX") && names.includes("Modelo 250R"));
 });
-test("164 conjuntos com oito posições e todas as peças presentes", () => {
-  assert.equal(groups.length, 164);
+test("170 conjuntos com oito posições e todas as peças presentes", () => {
+  assert.equal(groups.length, 170);
   assert.equal(
     groups.reduce((count, g) => count + g.children.length, 0),
-    5535,
+    5546,
   );
   for (const g of groups) {
     const { pose, cat } = g.extras;
@@ -60,6 +60,8 @@ test("a página usa arquivos locais e o pacote compilado", () => {
     "tambor.webp",
     "tanque.webp",
     "motor.webp",
+    "partida.webp",
+    "articulacao.webp",
     "magneto.webp",
     "topo.webp",
     "farol.webp",
@@ -88,9 +90,9 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
     decode(readFileSync("docs/xlx.glb.gz")).buffer,
     "",
   );
-  assert.equal(scene.children.length, 164);
+  assert.equal(scene.children.length, 170);
   const objects = scene.children.flatMap((group) => group.children);
-  assert.equal(objects.length, 5535);
+  assert.equal(objects.length, 5546);
   assert.ok(objects.every((object) => object.userData.part));
   const rear = scene.children.find(
     (g) => g.userData.gname === "Para-lama traseiro",
@@ -104,14 +106,14 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
   );
 });
 
-test("33 vistas acessíveis e conjuntos da dianteira", () => {
+test("37 vistas acessíveis e conjuntos da dianteira", () => {
   const html = readFileSync("docs/index.html", "utf8");
   const tabs = Array.from(
     html.matchAll(/<button\s+data-view="([^"]+)"/g),
     (m) => m[1],
   );
   assert.deepEqual(tabs.toSorted(), modes.map((m) => m.key).sort());
-  assert.equal(new Set(tabs).size, 33);
+  assert.equal(new Set(tabs).size, 37);
   const selected = (key) =>
     groups.filter((g) => modes.find((m) => m.key === key).accept(g.extras));
   const front = selected("frente");
@@ -175,6 +177,8 @@ test("vistas explodidas de detalhe separam cada conjunto com seu próprio desloc
     ["ignicao", 2],
     ["fixadores", 2],
     ["escapamento", 6],
+    ["partida", 7],
+    ["encaixe", 7],
     ["tanque", 3],
     ["relacao", 4],
     ["balanca", 5],
@@ -429,4 +433,31 @@ test("buzina com oito aberturas e caixa com tampa independente sob a óptica", (
       Object.keys(mode.offsets).length,
     );
   }
+});
+
+test("partida com haste e ponteira solidárias e articulação na base", () => {
+  const mode = (key) => modes.find((m) => m.key === key);
+  const selected = (key) => groups.filter((g) => mode(key).accept(g.extras));
+  const pedal = selected("partida");
+  assert.deepEqual(selected("encaixe"), pedal);
+  assert.deepEqual(selected("instalado"), groups);
+  assert.deepEqual(selected("ponteira").map((g) => g.extras.gname), ["Pedal de partida"]);
+  assert.equal(pedal.flatMap((g) => g.children).length, 23);
+  for (const [group, part] of [
+    ["Pedal de partida", "Haste reta de partida"],
+    ["Pedal de partida", "Ponteira • recartilhado"],
+    ["Eixo da partida", "Eixo estriado"],
+    ["Articulação da partida", "Abraçadeira estriada"],
+    ["Esfera do pedal de partida", "Esfera de indexação"],
+    ["Mola do pedal de partida", "Mola de posicionamento"],
+  ]) assert.equal(partsOf(group, part).length, 1, part);
+  const positionCount = (frame) => new Set(
+    pedal.map((g) => g.extras.pose.slice(frame * 3, frame * 3 + 3).join()),
+  ).size;
+  assert.deepEqual([0, 1, 2, 3, 6, 7].map(positionCount), [1, 1, 1, 7, 1, 1]);
+  const center = new Vector3();
+  const closed = mode("encaixe").focus(center, 0);
+  const open = mode("encaixe").focus(center, 1);
+  assert.ok(open.every((v, i) => v > closed[i]));
+  assert.ok(center.y > 0.4 && center.z > 0);
 });

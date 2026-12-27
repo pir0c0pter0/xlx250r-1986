@@ -96,6 +96,16 @@ const rabeta = {
   "Lente do pisca esquerdo": [-0.179, 0.015, -0.139],
 };
 
+const partida = {
+  "Pedal de partida": [-0.022, 0.046, 0],
+  "Articulação da partida": [0, 0, 0],
+  "Eixo da partida": [0, 0, -0.073],
+  "Trava do pedal de partida": [-0.022, 0.046, 0.06],
+  "Aperto da partida": [-0.049, 0.014, 0],
+  "Mola do pedal de partida": [0.031, 0.014, 0],
+  "Esfera do pedal de partida": [0.044, 0.02, 0],
+};
+
 const engine = {
   accept: (u) => u.cat >= 13 && u.cat <= 16,
   frames: [0, 4],
@@ -277,6 +287,37 @@ export const modes = [
   detalhe("eletrica", [1, 0.3, 0.12], [0.64, 0.48, 1], eletrica),
   detalhe("buzina", [1, 0.38, -0.19], [0.48, 0.47, -1], buzina),
   detalhe("fusiveis", [1, 0.37, 0.22], [0.51, 0.45, 1], fusiveis),
+  detalhe("partida", [-0.21, 0.17, 1], [-0.6, 0.34, 1], partida),
+  {
+    ...detalhe("encaixe", [-0.5, 0.25, 1], [-0.6, 0.34, 1], partida),
+    // Acompanhar a abertura da articulação sem enquadrar a haste inteira.
+    focus(center, spread) {
+      center.set(-0.111, 0.399 + 0.024 * spread, 0.177 - 0.009 * spread);
+      return [0.126 + 0.096 * spread, 0.107 + 0.093 * spread];
+    },
+  },
+  {
+    key: "ponteira",
+    dir: [0.58, 0.47, 1],
+    end: [0.58, 0.47, 1],
+    frames: [0],
+    accept: ({ gname }) => gname === "Pedal de partida",
+    focus(center) {
+      center.set(-0.042, 0.646, 0.19);
+      return [0.125, 0.092];
+    },
+  },
+  {
+    key: "instalado",
+    dir: [0.18, 0.19, 1],
+    end: [0.18, 0.19, 1],
+    frames: [0],
+    accept: () => true,
+    focus(center) {
+      center.set(-0.073, 0.517, 0.175);
+      return [0.359, 0.401];
+    },
+  },
 ];
 
 // As malhas já incorporam as transformações locais. Cada conjunto só se desloca.

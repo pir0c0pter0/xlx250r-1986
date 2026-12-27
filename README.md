@@ -9,7 +9,7 @@
 
 [![Modelo da XLX com banco azul, tanque vermelho e farol circular](docs/moto.webp)](https://pir0c0pter0.github.io/xlx250r-1986/)
 
-**5.535 objetos gráficos** &nbsp; · &nbsp; **164 conjuntos** &nbsp; · &nbsp; **33 vistas interativas**
+**5.546 objetos gráficos** &nbsp; · &nbsp; **170 conjuntos** &nbsp; · &nbsp; **37 vistas interativas**
 
 [Rabeta](https://pir0c0pter0.github.io/xlx250r-1986/#rabeta) &nbsp; / &nbsp; [Lanterna](https://pir0c0pter0.github.io/xlx250r-1986/#lanterna) &nbsp; / &nbsp; [Pisca](https://pir0c0pter0.github.io/xlx250r-1986/#pisca) &nbsp; / &nbsp; [Bagageiro](https://pir0c0pter0.github.io/xlx250r-1986/#bagageiro) &nbsp; / &nbsp; [Lâmpada](https://pir0c0pter0.github.io/xlx250r-1986/#lampada)
 
@@ -73,6 +73,16 @@ Em **Motor**, alterne entre os dois lados e o detalhe do cabeçote.
 - [Embreagem](https://pir0c0pter0.github.io/xlx250r-1986/#motor) mostra a tampa direita, as nervuras do filtro de óleo e o tubo de lubrificação.
 - [Magneto](https://pir0c0pter0.github.io/xlx250r-1986/#magneto) mostra os dois bujões de inspeção e as janelas da proteção do pinhão.
 - [Cabeçote](https://pir0c0pter0.github.io/xlx250r-1986/#rfvc) aproxima o relevo RFVC, os tampões dos eixos e as quatro bordas de alumínio usinado. Toque em **Explodir** para separar a tampa de válvulas, a vela, o cabeçote, a junta e o cilindro.
+
+## Pedal de partida
+
+Em **Motor**, toque em [Partida](https://pir0c0pter0.github.io/xlx250r-1986/#partida) para ver o pedal inteiro. A vista [Na moto](https://pir0c0pter0.github.io/xlx250r-1986/#instalado) mostra a haste recolhida junto à tampa da embreagem.
+
+| [Na moto](https://pir0c0pter0.github.io/xlx250r-1986/#instalado) | [Articulação](https://pir0c0pter0.github.io/xlx250r-1986/#encaixe) |
+| --- | --- |
+| [![Pedal de partida recolhido no lado direito do motor](docs/partida.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#instalado) | [![Articulação separada do eixo estriado, da haste, da mola e da esfera](docs/articulacao.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#encaixe) |
+
+Em **Articulação**, toque em **Explodir** para separar os sete conjuntos. A [Ponteira](https://pir0c0pter0.github.io/xlx250r-1986/#ponteira) mostra o recartilhado e a aba de retenção. A articulação fica na base da haste. As dimensões internas e o perfil das estrias são aproximações visuais.
 
 ## Guidão e escapamento
 
@@ -160,7 +170,7 @@ Abra [localhost:8747](http://127.0.0.1:8747/). O modelo público já acompanha o
 | --- | --- |
 | [src/app.js](src/app.js) | Cena Three.js, gestos, seleção de conjuntos e interpolação das posições |
 | [src/studio.js](src/studio.js) | Iluminação, sombras, materiais e resolução adaptativa |
-| [src/views.js](src/views.js) | 33 vistas, seleção de conjuntos e enquadramento automático |
+| [src/views.js](src/views.js) | 37 vistas, seleção de conjuntos e enquadramento automático |
 | [src/index.html](src/index.html) | Controles e layout responsivo |
 | [tools/exportar.py](tools/exportar.py) | Exportação da cena do Blender para a web |
 | [tools/placa.py](tools/placa.py) | Criação da placa fictícia XLX 250R |
@@ -168,7 +178,7 @@ Abra [localhost:8747](http://127.0.0.1:8747/). O modelo público já acompanha o
 | [tools/build.mjs](tools/build.mjs) | Geração do site estático com esbuild |
 | [test/modelo.test.mjs](test/modelo.test.mjs) | Validação do GLB, dos conjuntos e dos recursos do site |
 
-O exportador registra oito posições por conjunto nos campos extras do glTF. As vistas de detalhe da traseira, do tanque, dos punhos, da ignição, das castanhas, do guidão e do escapamento usam deslocamentos próprios para facilitar a inspeção. O visualizador agrupa as malhas por material dentro de cada conjunto, preservando a seleção e reduzindo o trabalho de desenho. Durante os gestos, o visualizador limita a resolução para reduzir a carga gráfica. Ao soltar, ele recupera a nitidez e atualiza as sombras se alguma peça mudou de posição. Girar a câmera reutiliza as sombras já calculadas.
+O exportador registra oito posições por conjunto nos campos extras do glTF. As vistas de detalhe da traseira, do tanque, do pedal de partida, dos punhos, da ignição, das castanhas, do guidão e do escapamento usam deslocamentos próprios para facilitar a inspeção. O visualizador agrupa as malhas por material dentro de cada conjunto, preservando a seleção e reduzindo o trabalho de desenho. Durante os gestos, o visualizador limita a resolução para reduzir a carga gráfica. Ao soltar, ele recupera a nitidez e atualiza as sombras se alguma peça mudou de posição. Girar a câmera reutiliza as sombras já calculadas.
 
 O GitHub Pages serve a pasta `docs/` da branch `main`. Após alterar `src/`, rode `npm run build` e `npm test` e inclua os arquivos gerados no mesmo commit.
 
