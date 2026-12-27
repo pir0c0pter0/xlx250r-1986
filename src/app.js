@@ -64,7 +64,7 @@ async function init() {
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = -0.01;
   scene.add(shadow);
-  const req = await fetch("./xlx.glb.gz?v=tm1");
+  const req = await fetch("./xlx.glb.gz?v=tr1");
   if (!req.ok) throw Error("GLB " + req.status);
   const packed = new Uint8Array(await req.arrayBuffer());
   $("progress").textContent = "Organizando os conjuntos…";
@@ -148,7 +148,7 @@ async function init() {
     scene.add(g);
   }
   gltf.scene.clear();
-  if (groups.length !== 144) throw Error("Conjuntos " + groups.length);
+  if (groups.length !== 148) throw Error("Conjuntos " + groups.length);
   let mode = 0,
     selected = null,
     solo = false,

@@ -20,11 +20,11 @@ test("GLB 2.0 autocontido, sem caminhos privados", () => {
   const names = rear.children.map((i) => glb.nodes[i].name);
   assert.ok(names.includes("Modelo XLX") && names.includes("Modelo 250R"));
 });
-test("144 conjuntos com oito posições e todas as peças presentes", () => {
-  assert.equal(groups.length, 144);
+test("148 conjuntos com oito posições e todas as peças presentes", () => {
+  assert.equal(groups.length, 148);
   assert.equal(
     groups.reduce((count, g) => count + g.children.length, 0),
-    3509,
+    5051,
   );
   for (const g of groups) {
     const { pose, cat } = g.extras;
@@ -50,6 +50,9 @@ test("a página usa arquivos locais e o pacote compilado", () => {
   for (const name of [
     "app.js",
     "moto.webp",
+    "traseira.webp",
+    "relacao.webp",
+    "tambor.webp",
     "tanque.webp",
     "motor.webp",
     "farol.webp",
@@ -77,7 +80,7 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
     decode(readFileSync("docs/xlx.glb.gz")).buffer,
     "",
   );
-  assert.equal(scene.children.length, 144);
+  assert.equal(scene.children.length, 148);
   const rear = scene.children.find(
     (g) => g.userData.gname === "Para-lama traseiro",
   );
@@ -90,14 +93,14 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
   );
 });
 
-test("dezesseis vistas acessíveis e conjuntos da dianteira", () => {
+test("24 vistas acessíveis e conjuntos da dianteira", () => {
   const html = readFileSync("docs/index.html", "utf8");
   const tabs = Array.from(
     html.matchAll(/<button\s+data-view="([^"]+)"/g),
     (m) => m[1],
   );
   assert.deepEqual(tabs.toSorted(), modes.map((m) => m.key).sort());
-  assert.equal(new Set(tabs).size, 16);
+  assert.equal(new Set(tabs).size, 24);
   const selected = (key) =>
     groups.filter((g) => modes.find((m) => m.key === key).accept(g.extras));
   const front = selected("frente");
@@ -159,6 +162,13 @@ test("vistas explodidas de detalhe separam cada conjunto com seu próprio desloc
     ["fixadores", 2],
     ["escapamento", 6],
     ["tanque", 3],
+    ["relacao", 4],
+    ["balanca", 5],
+    ["cubo", 8],
+    ["tambor", 3],
+    ["pneu", 10],
+    ["prolink", 3],
+    ["rabeta", 5],
   ]) {
     const view = modes.find((m) => m.key === key);
     const names = groups
@@ -205,4 +215,42 @@ test("a boca fica no tanque e o motor inclui os detalhes do RFVC", () => {
   const selected = groups.filter((g) => motor.accept(g.extras));
   assert.equal(selected.length, 34);
   assert.equal(selected.flatMap((g) => g.children).length, 954);
+});
+
+test("traseira reúne roda, transmissão, suspensão e comando do freio", () => {
+  const view = modes.find((m) => m.key === "traseira");
+  const rear = groups.filter((g) => view.accept(g.extras));
+  assert.equal(rear.length, 20);
+  assert.deepEqual(view.frames, [0, 2, 3]);
+  const parts = (group) =>
+    rear
+      .find((g) => g.extras.gname === group)
+      .children.map((i) => glb.nodes[i].extras.part);
+  assert.equal(
+    parts("Aro e raios • traseira").filter((n) => n.startsWith("Raio traseiro"))
+      .length,
+    36,
+  );
+  assert.equal(
+    parts("Corrente").filter((n) => n.startsWith("Rolete 520")).length,
+    98,
+  );
+  assert.ok(parts("Coroa").includes("Coroa • 40 dentes"));
+  assert.ok(parts("Pinhão").includes("Pinhão • 14 dentes"));
+  assert.ok(parts("Varão e regulador").includes("Varão de freio"));
+  for (const key of [
+    "relacao",
+    "balanca",
+    "cubo",
+    "tambor",
+    "pneu",
+    "prolink",
+  ]) {
+    const detail = modes.find((m) => m.key === key);
+    assert.ok(
+      groups
+        .filter((g) => detail.accept(g.extras))
+        .every((g) => rear.includes(g)),
+    );
+  }
 });

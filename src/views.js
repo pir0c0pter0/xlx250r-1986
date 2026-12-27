@@ -28,6 +28,29 @@ function punho(lado) {
   });
 }
 
+const cuboTraseiro = {
+  "Cubo • traseira": [0, 0, 0],
+  "Rolamento traseira": [0, 0, 0.1],
+  "Rolamento traseira.001": [0, 0, -0.1],
+  "Freio • traseira": [0, 0, 0.22],
+  "Espelho do freio traseira": [0, 0, 0.38],
+  "Eixo • traseira": [0, -0.19, 0.3],
+  "Flange da coroa": [0, 0, -0.23],
+  Coroa: [0, 0, -0.4],
+};
+const suspensao = {
+  "Articulação Pro-Link": [0.04, -0.14, 0.05],
+  "Mola helicoidal": [-0.166, 0.06, 0],
+  Amortecedor: [0.08, 0.03, 0],
+};
+const rabeta = {
+  Bagageiro: [0, 0.19, 0],
+  "Para-lama traseiro": [0, 0, 0],
+  "Lanterna traseira": [-0.19, 0.03, 0],
+  "Pisca -1 / -1": [0, 0.01, 0.16],
+  "Pisca -1 / 1": [0, 0.01, -0.16],
+};
+
 export const modes = [
   {
     key: "moto",
@@ -145,6 +168,40 @@ export const modes = [
     "Tampa e respiro": [0, 0.164, 0],
     "Torneira e filtro": [-0.074, -0.115, -0.13],
   }),
+
+  {
+    key: "traseira",
+    dir: [-0.51, 0.23, -1],
+    end: [-0.78, 0.39, -1],
+    frames: [0, 2, 3],
+    accept: (u) =>
+      [1, 3, 5].includes(u.cat) ||
+      ["Freio traseiro", "Varão e regulador"].includes(u.gname),
+  },
+  detalhe("relacao", [-0.25, 0.2, -1], [-1, 0.52, -0.69], {
+    Coroa: [0, 0, -0.22],
+    "Flange da coroa": [0, 0, 0.22],
+    Corrente: [0, 0, 0],
+    Pinhão: [0, 0, -0.19],
+  }),
+  detalhe("balanca", [-0.8, 0.57, -1], [-0.62, 0.45, -1], {
+    ...suspensao,
+    Balança: [0, 0, 0],
+    "Capa e guia da corrente": [0, 0.18, -0.2],
+  }),
+  detalhe("cubo", [-0.42, 0.25, -1], [-1, 0.39, -0.42], cuboTraseiro),
+  detalhe("tambor", [-0.48, 0.21, 1], [-1, 0.34, 0.47], {
+    "Cubo • traseira": [0, 0, -0.13],
+    "Freio • traseira": [0, 0, 0],
+    "Espelho do freio traseira": [0, 0, 0.15],
+  }),
+  detalhe("pneu", [-0.5, 0.22, -1], [-1, 0.39, -0.48], {
+    ...cuboTraseiro,
+    "Pneu traseira": [-0.65, 0, 0.51],
+    "Aro e raios • traseira": [-0.18, 0, 0.08],
+  }),
+  detalhe("prolink", [-0.64, 0.41, 1], [-0.39, 0.24, 1], suspensao),
+  detalhe("rabeta", [-1, 0.34, 0.56], [-1, 0.44, 0.91], rabeta),
 ];
 
 // As malhas já incorporam as transformações locais. Cada conjunto só se desloca.

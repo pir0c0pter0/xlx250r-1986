@@ -9,13 +9,15 @@
 
 [![Modelo da XLX com banco azul, tanque vermelho e farol circular](docs/moto.webp)](https://pir0c0pter0.github.io/xlx250r-1986/)
 
-**3.509 objetos gráficos** &nbsp; · &nbsp; **144 conjuntos** &nbsp; · &nbsp; **19 coleções de origem**
+**5.051 objetos gráficos** &nbsp; · &nbsp; **148 conjuntos** &nbsp; · &nbsp; **19 coleções de origem**
+
+[Traseira](https://pir0c0pter0.github.io/xlx250r-1986/#traseira) &nbsp; / &nbsp; [Roda traseira](https://pir0c0pter0.github.io/xlx250r-1986/#pneu) &nbsp; / &nbsp; [Relação](https://pir0c0pter0.github.io/xlx250r-1986/#relacao) &nbsp; / &nbsp; [Balança](https://pir0c0pter0.github.io/xlx250r-1986/#balanca) &nbsp; / &nbsp; [Freio a tambor](https://pir0c0pter0.github.io/xlx250r-1986/#tambor)
 
 [Punho esquerdo](https://pir0c0pter0.github.io/xlx250r-1986/#esquerdo) &nbsp; / &nbsp; [Punho direito](https://pir0c0pter0.github.io/xlx250r-1986/#direito) &nbsp; / &nbsp; [Ignição](https://pir0c0pter0.github.io/xlx250r-1986/#ignicao) &nbsp; / &nbsp; [Chave](https://pir0c0pter0.github.io/xlx250r-1986/#chave) &nbsp; / &nbsp; [Parafusos M8](https://pir0c0pter0.github.io/xlx250r-1986/#fixadores)
 
 [Guidão](https://pir0c0pter0.github.io/xlx250r-1986/#guidao) &nbsp; / &nbsp; [Escapamento](https://pir0c0pter0.github.io/xlx250r-1986/#escapamento)
 
-[Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) &nbsp; / &nbsp; [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol) &nbsp; / &nbsp; [Roda](https://pir0c0pter0.github.io/xlx250r-1986/#roda) &nbsp; / &nbsp; [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo)
+[Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) &nbsp; / &nbsp; [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol) &nbsp; / &nbsp; [Roda dianteira](https://pir0c0pter0.github.io/xlx250r-1986/#roda) &nbsp; / &nbsp; [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo)
 
 [Tanque](https://pir0c0pter0.github.io/xlx250r-1986/#tanque) &nbsp; / &nbsp; [Motor](https://pir0c0pter0.github.io/xlx250r-1986/#motor) &nbsp; / &nbsp; [Carburador](https://pir0c0pter0.github.io/xlx250r-1986/#carburador) &nbsp; / &nbsp; [Painel](https://pir0c0pter0.github.io/xlx250r-1986/#painel)
 
@@ -25,7 +27,19 @@
 
 O modelo nasceu de oito fotografias de uma XLX 250 R de 1986 e dos registros de manutenção do carburador. A pintura vermelha e azul, o farol circular com grade, o pedal de partida e o bagageiro tubular seguem a moto fotografada.
 
-A cena foi construída no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **16 MB** de geometria compactada.
+A cena foi construída no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **20 MB** de geometria compactada.
+
+## Traseira e transmissão
+
+[![Roda traseira, corrente, balança e amortecedor da XLX](docs/traseira.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#traseira)
+
+Em [Traseira](https://pir0c0pter0.github.io/xlx250r-1986/#traseira), use **Explodir** para separar os 20 conjuntos. Abra [Roda traseira](https://pir0c0pter0.github.io/xlx250r-1986/#pneu) para seguir os 36 raios do aro até o cubo. Em [Balança](https://pir0c0pter0.github.io/xlx250r-1986/#balanca), afaste a capa da corrente e o guia inferior. A vista [Pro-Link](https://pir0c0pter0.github.io/xlx250r-1986/#prolink) separa a mola, o amortecedor e a articulação.
+
+| [Relação](https://pir0c0pter0.github.io/xlx250r-1986/#relacao) | [Freio a tambor](https://pir0c0pter0.github.io/xlx250r-1986/#tambor) |
+| --- | --- |
+| [![Elos da corrente sobre a coroa de 40 dentes](docs/relacao.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#relacao) | [![Espelho do freio, braço e regulador do varão](docs/tambor.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#tambor) |
+
+Em **Relação**, isole a corrente e aproxime os roletes. O modelo usa 98 elos da série 520, coroa de 40 dentes e pinhão de 14. Em **Tambor**, separe o espelho para ver as sapatas e as molas de retorno. Abra [Cubo](https://pir0c0pter0.github.io/xlx250r-1986/#cubo) para ver os rolamentos e a flange da coroa ou [Rabeta](https://pir0c0pter0.github.io/xlx250r-1986/#rabeta) para explorar a lanterna, as setas e o bagageiro.
 
 ## Tanque e motor RFVC
 
@@ -67,7 +81,7 @@ Em [Escape](https://pir0c0pter0.github.io/xlx250r-1986/#escapamento), mova a bar
 
 [![Farol circular com duas travessas, máscara vermelha e setas âmbar](docs/farol.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#farol)
 
-A vista [Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) reúne 44 conjuntos. Em [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol), toque em **Explodir** para separar a grade, a óptica, a máscara e os piscas. Em [Roda](https://pir0c0pter0.github.io/xlx250r-1986/#roda), aproxime o cubo para ver os 36 raios e as sapatas do freio a tambor. Em [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo), mova a barra para ver as bengalas, as sanfonas e as molas.
+A vista [Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) reúne 44 conjuntos. Em [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol), toque em **Explodir** para separar a grade, a óptica, a máscara e os piscas. Em [Roda dianteira](https://pir0c0pter0.github.io/xlx250r-1986/#roda), aproxime o cubo para ver os 36 raios e as sapatas do freio a tambor. Em [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo), mova a barra para ver as bengalas, as sanfonas e as molas.
 
 ## Explore a moto
 
@@ -112,14 +126,14 @@ Abra [localhost:8747](http://127.0.0.1:8747/). O modelo público já acompanha o
 | Arquivo | Função |
 | --- | --- |
 | [src/app.js](src/app.js) | Cena Three.js, gestos, seleção de conjuntos e interpolação das posições |
-| [src/views.js](src/views.js) | Dezesseis vistas, seleção de conjuntos e enquadramento automático |
+| [src/views.js](src/views.js) | 24 vistas, seleção de conjuntos e enquadramento automático |
 | [src/index.html](src/index.html) | Controles e layout responsivo |
 | [tools/exportar.py](tools/exportar.py) | Exportação da cena original no Blender e substituição dos caracteres da placa |
 | [docs/xlx.glb.gz](docs/xlx.glb.gz) | Modelo em glTF binário, compactado com gzip |
 | [tools/build.mjs](tools/build.mjs) | Geração do site estático com esbuild |
 | [test/modelo.test.mjs](test/modelo.test.mjs) | Validação do GLB, dos conjuntos e dos recursos do site |
 
-O exportador registra oito posições por conjunto nos campos extras do glTF. As vistas do tanque, dos punhos, da ignição, das castanhas, do guidão e do escapamento usam deslocamentos próprios para facilitar a inspeção. O visualizador agrupa as malhas por material dentro de cada conjunto, preservando a seleção e reduzindo o trabalho de desenho. A renderização é atualizada durante a interação, a animação e o redimensionamento da janela.
+O exportador registra oito posições por conjunto nos campos extras do glTF. As vistas de detalhe da traseira, do tanque, dos punhos, da ignição, das castanhas, do guidão e do escapamento usam deslocamentos próprios para facilitar a inspeção. O visualizador agrupa as malhas por material dentro de cada conjunto, preservando a seleção e reduzindo o trabalho de desenho. A renderização é atualizada durante a interação, a animação e o redimensionamento da janela.
 
 O GitHub Pages serve a pasta `docs/` da branch `main`. Após alterar `src/`, rode `npm run build` e `npm test` e inclua os arquivos gerados no mesmo commit.
 
