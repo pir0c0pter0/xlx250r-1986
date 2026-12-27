@@ -1,3 +1,4 @@
+import { profiles, loadContact } from "./profiles.js";
 import { modes, fitView } from "./views.js";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -31,7 +32,11 @@ async function init() {
   orbit.maxZoom = 48;
   orbit.screenSpacePanning = true;
   const { floor: shadow, key, updateShadow } = studio(renderer, scene);
-  const req = await fetch("./xlx.glb.gz?v=pt1");
+  const [req, contact] = await Promise.all([
+    fetch("./xlx.glb.gz?v=pt1"),
+    loadContact(),
+  ]);
+  const display = profiles(renderer, scene, key, shadow, draw, contact);
   if (!req.ok) throw Error("GLB " + req.status);
   const packed = new Uint8Array(await req.arrayBuffer());
   $("progress").textContent = "Organizando os conjuntos…";
@@ -145,12 +150,17 @@ async function init() {
     node.updateMatrixWorld(true);
     node.traverse((o) => {
       if (!o.isMesh) return;
-      if (o.material.name === "Lente do painel") return;
+      if (o.material.name === "Lente do painel") {
+        if (!byMat.has(display.lenses)) byMat.set(display.lenses, []);
+        byMat.get(display.lenses).push(o.geometry.applyMatrix4(o.matrixWorld));
+        return;
+      }
       const geo = o.geometry;
       const n = surface(o.material, g.name);
       if (!byMat.has(n)) byMat.set(n, []);
       geo.applyMatrix4(o.matrixWorld);
       if (n.emissiveMap) lensUV(geo);
+      display.attach(geo, n);
       byMat.get(n).push(geo);
     });
     for (const [m, geos] of byMat) {
@@ -217,7 +227,7 @@ async function init() {
             shadowDirty = false;
           }
         }
-        renderer.render(scene, cam);
+        display.render(cam, moving);
       });
   }
   let dragging = false;
@@ -256,9 +266,10 @@ async function init() {
     else cam.up.set(0, 1, 0);
     cam.position.copy(dir);
     cam.lookAt(0, 0, 0);
-    [span, height] = !solo && m.focus
-      ? m.focus(base, spread)
-      : fitView(groups, cam.quaternion, base);
+    [span, height] =
+      !solo && m.focus
+        ? m.focus(base, spread)
+        : fitView(groups, cam.quaternion, base);
     cam.position.copy(base).addScaledVector(dir, 12);
     cam.zoom = 1;
     cam.updateProjectionMatrix();
@@ -298,6 +309,7 @@ async function init() {
       }
     }
     shadowDirty = true;
+    display.pose(m.key, spread, solo);
     shadow.visible = !solo && mode === 0 && spread < 0.16;
     shadow.material.opacity = 1 - spread / 0.16;
     bar.value = Math.round(100 * spread);
@@ -345,9 +357,14 @@ async function init() {
       "fusiveis",
     ].includes(modes[m].key);
     $("electric").hidden = !electricView;
-    const kickView = ["partida", "encaixe", "ponteira", "instalado"].includes(modes[m].key);
+    const kickView = ["partida", "encaixe", "ponteira", "instalado"].includes(
+      modes[m].key,
+    );
     $("kick").hidden = !kickView;
-    $("pedalInteiro").setAttribute("aria-pressed", String(modes[m].key === "partida"));
+    $("pedalInteiro").setAttribute(
+      "aria-pressed",
+      String(modes[m].key === "partida"),
+    );
     $("tip").hidden = engineView || electricView || kickView;
     $("clutch").setAttribute("aria-pressed", String(modes[m].key === "motor"));
     lampButton.hidden = !lightModes.includes(modes[m].key);
@@ -465,11 +482,12 @@ async function init() {
     }
   };
   window.addEventListener("hashchange", startView);
+  display.ready(groups);
   startView();
   // O primeiro quadro deve usar o mapa de sombra da vista inicial.
   updateShadow(base, span, height);
   shadowDirty = false;
-  renderer.render(scene, cam);
+  display.render(cam, moving);
   load.hidden = true;
   document.documentElement.dataset.ready = "true";
   window.xlxInfo = () => ({
@@ -478,6 +496,8 @@ async function init() {
     groups: groups.length,
     visible: groups.filter((g) => g.visible).length,
     pieces,
+    ...display.info(),
+    triangles: renderer.info.render.triangles,
     calls: renderer.info.render.calls,
     moving,
     pixelRatio: renderer.getPixelRatio(),

@@ -461,3 +461,34 @@ test("partida com haste e ponteira solidárias e articulação na base", () => {
   assert.ok(open.every((v, i) => v > closed[i]));
   assert.ok(center.y > 0.4 && center.z > 0);
 });
+
+test("a oclusão acompanha a ordem de vértices do GLB público e a sombra de contato", () => {
+  const map = gunzipSync(readFileSync("docs/contato.gz"));
+  const floor = 768 * 320;
+  let vertices = 0;
+  function visit(id) {
+    const node = glb.nodes[id];
+    for (const p of glb.meshes[node.mesh]?.primitives ?? []) {
+      if (glb.materials[p.material].name !== "Lente do painel")
+        vertices += glb.accessors[p.attributes.POSITION].count;
+    }
+    node.children?.forEach(visit);
+  }
+  glb.scenes[glb.scene].nodes.forEach(visit);
+  assert.equal(map.length, floor + 3 * vertices);
+  assert.ok(map.subarray(0, floor).some((value) => value > 0));
+  const ao = map.subarray(floor);
+  assert.ok(ao.every((n) => n % 4 === 0));
+  assert.ok(ao.some((n, i) => i % 3 && n !== ao[i - (i % 3)]));
+});
+
+test("os perfis abrem em Estúdio e a luz Natural tem um mapa HDR 2:1", async () => {
+  const html = readFileSync("docs/index.html", "utf8");
+  for (const id of ["atual", "estudio", "natural"])
+    assert.match(html, new RegExp('id="' + id + '"\\s+aria-pressed="' + (id === "estudio") + '"'));
+  const { HDRLoader } = await import("three/addons/loaders/HDRLoader.js");
+  const hdr = readFileSync("docs/camdeboo-road.hdr");
+  const result = new HDRLoader().parse(hdr.buffer.slice(hdr.byteOffset,hdr.byteOffset+hdr.length));
+  assert.equal(result.width, 1024);
+  assert.equal(result.height, 512);
+});

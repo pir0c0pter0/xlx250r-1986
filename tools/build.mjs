@@ -20,5 +20,11 @@ const notice =
   fflate.slice(0, fflate.indexOf("*/") + 2) +
   "\n" +
   (await readFile("tools/fflate-LICENSE.txt", "utf8"));
-await writeFile("docs/THIRD-PARTY.txt", lic + "\n\nfflate\n" + notice + "\n");
+await writeFile(
+  "docs/THIRD-PARTY.txt",
+  lic +
+    "\n\nCamdeboo Road HDRI · Poly Haven · CC0\nhttps://polyhaven.com/a/camdeboo_road\n\nfflate\n" +
+    notice +
+    "\n",
+);
 await writeFile("docs/.nojekyll", "");

@@ -21,6 +21,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
+Camdeboo Road HDRI · Poly Haven · CC0
+https://polyhaven.com/a/camdeboo_road
+
 fflate
 /*!
 fflate - fast JavaScript compression/decompression

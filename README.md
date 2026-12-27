@@ -31,7 +31,13 @@ O modelo nasceu de oito fotografias de uma XLX 250 R de 1986 e dos registros de 
 
 A volta em vídeo da moto orientou os ajustes no tanque, na grade do farol, no banco, nos pneus e nas pedaleiras. Fotos dos dois lados do motor serviram de referência para o cabeçote RFVC e as tampas laterais.
 
-A cena foi construída em 19 coleções no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **21,4 MB** de geometria compactada.
+A cena foi construída em 19 coleções no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere **21,8 MB** de geometria compactada e **1,5 MB** de sombras pré-calculadas.
+
+## Três formas de iluminar a moto
+
+**Estúdio** abre com luz difusa, reflexos de janelas e texturas diferentes no banco, nas borrachas e no motor. Alterne para **Atual** para rever a iluminação anterior ou **Natural** para ver o reflexo do céu no verniz. A câmera fica na mesma posição. O mapa [Camdeboo Road](https://polyhaven.com/a/camdeboo_road) da Poly Haven, sob [CC0](https://polyhaven.com/license), ocupa 1,5 MB e só é baixado ao escolher Natural.
+
+Abra a [roda dianteira](https://pir0c0pter0.github.io/xlx250r-1986/#roda) ou a [traseira](https://pir0c0pter0.github.io/xlx250r-1986/#pneu) montada e toque em **Girar roda** para ver o desfoque nos raios. O giro requer suporte a alvos de renderização de ponto flutuante. Em [Guidão](https://pir0c0pter0.github.io/xlx250r-1986/#guidao), os retrovisores recalculam o reflexo quando a câmera para. Esses efeitos ficam disponíveis em Estúdio e Natural.
 
 ## Rabeta e iluminação
 
@@ -175,6 +181,9 @@ Abra [localhost:8747](http://127.0.0.1:8747/). O modelo público já acompanha o
 | [tools/exportar.py](tools/exportar.py) | Exportação da cena do Blender para a web |
 | [tools/placa.py](tools/placa.py) | Criação da placa fictícia XLX 250R |
 | [docs/xlx.glb.gz](docs/xlx.glb.gz) | Modelo em glTF binário, compactado com gzip |
+| [src/profiles.js](src/profiles.js) | Perfis de luz, verniz, oclusão e tratamento de cor |
+| [src/effects.js](src/effects.js) | Ambiente HDR, relevo, óptica, reflexos e giro das rodas |
+| [docs/contato.gz](docs/contato.gz) | Sombra de 768 × 320 pixels seguida de três bytes por vértice para o conjunto separado, a moto e o motor. Recalcular ao alterar a geometria ou a ordem das malhas, excluindo as lentes do painel |
 | [tools/build.mjs](tools/build.mjs) | Geração do site estático com esbuild |
 | [test/modelo.test.mjs](test/modelo.test.mjs) | Validação do GLB, dos conjuntos e dos recursos do site |
 
