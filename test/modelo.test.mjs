@@ -300,6 +300,31 @@ function partsOf(group, prefix) {
     .children.map((i) => glb.nodes[i])
     .filter((n) => n.extras.part.startsWith(prefix));
 }
+test("as duas pedaleiras têm os dentes assentados no aro e a ponte na altura da base", () => {
+  // No glTF, Y é a altura. Todas as peças do estribo compartilham o movimento do grupo.
+  function bounds(node) {
+    const mesh = glb.meshes[node.mesh].primitives[0];
+    const { min, max } = glb.accessors[mesh.attributes.POSITION];
+    return new Box3(new Vector3(...min), new Vector3(...max)).translate(
+      new Vector3(...node.translation),
+    );
+  }
+  for (const side of ["direitas", "esquerdas"]) {
+    const group = "Pedaleiras " + side;
+    const [rim] = partsOf(group, "Pedaleira vazada").map(bounds);
+    const teeth = partsOf(group, "Dente do apoio").map(bounds);
+    assert.equal(teeth.length, 18);
+    for (const tooth of teeth) {
+      assert.ok(rim.intersectsBox(tooth), group);
+      assert.ok(tooth.min.y < rim.max.y && tooth.max.y > rim.max.y, group);
+    }
+    for (const part of ["Ponte do apoio", "Eixo do apoio", "Braço do apoio"]) {
+      const [box] = partsOf(group, part).map(bounds);
+      assert.ok(rim.intersectsBox(box), part);
+    }
+  }
+});
+
 test("grade com dois montantes superiores e dois inferiores, centro livre", () => {
   const posts = partsOf("Grade do farol", "Montante parcial");
   const bars = partsOf("Grade do farol", "Travessa fina")

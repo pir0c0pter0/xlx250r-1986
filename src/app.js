@@ -31,7 +31,7 @@ async function init() {
   orbit.maxZoom = 48;
   orbit.screenSpacePanning = true;
   const { floor: shadow, key, updateShadow } = studio(renderer, scene);
-  const req = await fetch("./xlx.glb.gz?v=el1");
+  const req = await fetch("./xlx.glb.gz?v=ap1");
   if (!req.ok) throw Error("GLB " + req.status);
   const packed = new Uint8Array(await req.arrayBuffer());
   $("progress").textContent = "Organizando os conjuntos…";
