@@ -11,6 +11,13 @@ const $ = (id) => document.getElementById(id),
   load = $("load"),
   bar = $("spread"),
   buttons = document.querySelectorAll("[data-view]");
+const menus = $("menus");
+menus.onclick = () => {
+  const hidden = document.body.classList.toggle("menus-hidden");
+  menus.setAttribute("aria-expanded", String(!hidden));
+  menus.title = hidden ? "Mostrar menus" : "Ocultar menus";
+  menus.setAttribute("aria-label", menus.title);
+};
 const V = (...v) => new T.Vector3(...v);
 async function init() {
   const renderer = new T.WebGLRenderer({
@@ -453,6 +460,7 @@ async function init() {
     touches.delete(e.pointerId);
     if (
       !tap ||
+      document.body.classList.contains("menus-hidden") ||
       solo ||
       performance.now() - tap[2] > 410 ||
       Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) > 7

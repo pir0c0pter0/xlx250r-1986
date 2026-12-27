@@ -33,11 +33,11 @@ A volta em vídeo da moto orientou os ajustes no tanque, na grade do farol, no b
 
 A cena foi construída em 19 coleções no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere **21,8 MB** de geometria compactada e **1,5 MB** de sombras pré-calculadas.
 
-## Três formas de iluminar a moto
+## Iluminação de estúdio
 
-**Estúdio** abre com luz difusa, reflexos de janelas e texturas diferentes no banco, nas borrachas e no motor. Alterne para **Atual** para rever a iluminação anterior ou **Natural** para ver o reflexo do céu no verniz. A câmera fica na mesma posição. O mapa [Camdeboo Road](https://polyhaven.com/a/camdeboo_road) da Poly Haven, sob [CC0](https://polyhaven.com/license), ocupa 1,5 MB e só é baixado ao escolher Natural.
+**Estúdio** usa luz difusa, reflexos de janelas e texturas diferentes no banco, nas borrachas e no motor.
 
-Abra a [roda dianteira](https://pir0c0pter0.github.io/xlx250r-1986/#roda) ou a [traseira](https://pir0c0pter0.github.io/xlx250r-1986/#pneu) montada e toque em **Girar roda** para ver o desfoque nos raios. O giro requer suporte a alvos de renderização de ponto flutuante. Em [Guidão](https://pir0c0pter0.github.io/xlx250r-1986/#guidao), os retrovisores recalculam o reflexo quando a câmera para. Esses efeitos ficam disponíveis em Estúdio e Natural.
+Abra a [roda dianteira](https://pir0c0pter0.github.io/xlx250r-1986/#roda) ou a [traseira](https://pir0c0pter0.github.io/xlx250r-1986/#pneu) montada e toque em **Girar roda** para ver o desfoque nos raios. O giro requer suporte a alvos de renderização de ponto flutuante. Em [Guidão](https://pir0c0pter0.github.io/xlx250r-1986/#guidao), os retrovisores recalculam o reflexo quando a câmera para.
 
 ## Rabeta e iluminação
 
@@ -147,6 +147,8 @@ A vista [Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) reúne 50 c
 | Mover | Arraste com dois dedos | Arraste com o botão direito |
 | Identificar | Toque no conjunto | Clique no conjunto |
 | Recentrar | Toque na mira | Clique na mira |
+
+Use o botão de olho no canto superior direito para **ocultar os menus** e ampliar a área da moto. Você pode continuar girando, movendo e ampliando o modelo. Toque no olho de novo para recuperar os controles e a seleção.
 
 O botão de tela cheia aparece quando o navegador oferece esse recurso. Use um navegador atualizado com **WebGL 2**.
 

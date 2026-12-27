@@ -482,10 +482,15 @@ test("a oclusão acompanha a ordem de vértices do GLB público e a sombra de co
   assert.ok(ao.some((n, i) => i % 3 && n !== ao[i - (i % 3)]));
 });
 
-test("os perfis abrem em Estúdio e a luz Natural tem um mapa HDR 2:1", async () => {
+test("só Estúdio fica visível e os menus começam abertos", () => {
   const html = readFileSync("docs/index.html", "utf8");
-  for (const id of ["atual", "estudio", "natural"])
-    assert.match(html, new RegExp('id="' + id + '"\\s+aria-pressed="' + (id === "estudio") + '"'));
+  assert.match(html, /id="estudio" aria-pressed="true" disabled>Estúdio</);
+  for (const id of ["atual", "natural"])
+    assert.match(html, new RegExp('id="' + id + '"[^>]* hidden>'));
+  assert.match(html, /id="menus"[^>]*aria-label="Ocultar menus"[^>]*aria-expanded="true"/);
+});
+
+test("a luz Natural preserva o mapa HDR 2:1", async () => {
   const { HDRLoader } = await import("three/addons/loaders/HDRLoader.js");
   const hdr = readFileSync("docs/camdeboo-road.hdr");
   const result = new HDRLoader().parse(hdr.buffer.slice(hdr.byteOffset,hdr.byteOffset+hdr.length));
