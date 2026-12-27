@@ -9,7 +9,7 @@
 
 [![Modelo da XLX com banco azul, tanque vermelho e farol circular](docs/moto.webp)](https://pir0c0pter0.github.io/xlx250r-1986/)
 
-**5.356 objetos gráficos** &nbsp; · &nbsp; **158 conjuntos** &nbsp; · &nbsp; **28 vistas interativas**
+**5.435 objetos gráficos** &nbsp; · &nbsp; **158 conjuntos** &nbsp; · &nbsp; **30 vistas interativas**
 
 [Rabeta](https://pir0c0pter0.github.io/xlx250r-1986/#rabeta) &nbsp; / &nbsp; [Lanterna](https://pir0c0pter0.github.io/xlx250r-1986/#lanterna) &nbsp; / &nbsp; [Pisca](https://pir0c0pter0.github.io/xlx250r-1986/#pisca) &nbsp; / &nbsp; [Bagageiro](https://pir0c0pter0.github.io/xlx250r-1986/#bagageiro) &nbsp; / &nbsp; [Lâmpada](https://pir0c0pter0.github.io/xlx250r-1986/#lampada)
 
@@ -29,7 +29,9 @@
 
 O modelo nasceu de oito fotografias de uma XLX 250 R de 1986 e dos registros de manutenção do carburador. A pintura vermelha e azul, o farol circular com grade, o pedal de partida e o bagageiro tubular seguem a moto fotografada.
 
-A cena foi construída em 19 coleções no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **21,5 MB** de geometria compactada.
+A volta em vídeo da moto orientou os ajustes no tanque, na grade do farol, no banco, nos pneus e nas pedaleiras. Fotos dos dois lados do motor serviram de referência para o cabeçote RFVC e as tampas laterais.
+
+A cena foi construída em 19 coleções no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **20,9 MB** de geometria compactada.
 
 ## Rabeta e iluminação
 
@@ -60,9 +62,17 @@ Em **Relação**, isole a corrente e aproxime os roletes. O modelo usa 98 elos d
 | --- | --- |
 | [![Tanque vermelho com faixas azuis e brancas](docs/tanque.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#tanque) | [![Cabeçote RFVC, tubo de óleo e tampa da embreagem](docs/motor.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#motor) |
 
-Em **Tanque**, gire a peça para ver a curva junto ao banco e o encaixe no quadro. Toque em **Explodir** para levantar a tampa, expor o gargalo e separar a torneira de combustível.
+| [Topo do tanque](https://pir0c0pter0.github.io/xlx250r-1986/#tanque) | [Lado do magneto](https://pir0c0pter0.github.io/xlx250r-1986/#magneto) |
+| --- | --- |
+| [![Vincos do tanque junto ao banco e à tampa](docs/topo.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#tanque) | [![Tampa do alternador, bujões e proteção do pinhão](docs/magneto.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#magneto) |
 
-Em **Motor**, siga o tubo de óleo até o cabeçote e gire o conjunto para ver a tampa do alternador. Na vista explodida, aproxime os semicárteres para examinar as nervuras e os mancais.
+Em **Tanque**, gire a peça para ver os vincos, o estreitamento junto ao banco e o túnel do quadro. Toque em **Explodir** para levantar a tampa, expor o gargalo e separar a torneira de combustível.
+
+Em **Motor**, alterne entre os dois lados e o detalhe do cabeçote.
+
+- [Embreagem](https://pir0c0pter0.github.io/xlx250r-1986/#motor) mostra a tampa direita, as nervuras do filtro de óleo e o tubo de lubrificação.
+- [Magneto](https://pir0c0pter0.github.io/xlx250r-1986/#magneto) mostra os dois bujões de inspeção e as janelas da proteção do pinhão.
+- [Cabeçote](https://pir0c0pter0.github.io/xlx250r-1986/#rfvc) aproxima o relevo RFVC, os tampões dos eixos e as quatro bordas de alumínio usinado. Toque em **Explodir** para separar a tampa de válvulas, a vela, o cabeçote, a junta e o cilindro.
 
 ## Guidão e escapamento
 
@@ -93,6 +103,8 @@ Em [Escape](https://pir0c0pter0.github.io/xlx250r-1986/#escapamento), mova a bar
 ## Dianteira em detalhe
 
 [![Farol circular com duas travessas, máscara vermelha e setas âmbar](docs/farol.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#farol)
+
+A grade tem duas divisões verticais acima da travessa superior e duas abaixo da inferior. O centro fica livre. Use **Apagar** e **Acender** em **Moto**, **Frente** ou **Farol e setas** para ver a iluminação da lente.
 
 A vista [Frente](https://pir0c0pter0.github.io/xlx250r-1986/#frente) reúne 44 conjuntos. Em [Farol e setas](https://pir0c0pter0.github.io/xlx250r-1986/#farol), toque em **Explodir** para separar a grade, a óptica, a máscara e os piscas. Em [Roda dianteira](https://pir0c0pter0.github.io/xlx250r-1986/#roda), aproxime o cubo para ver os 36 raios e as sapatas do freio a tambor. Em [Garfo](https://pir0c0pter0.github.io/xlx250r-1986/#garfo), mova a barra para ver as bengalas, as sanfonas e as molas.
 
@@ -139,14 +151,16 @@ Abra [localhost:8747](http://127.0.0.1:8747/). O modelo público já acompanha o
 | Arquivo | Função |
 | --- | --- |
 | [src/app.js](src/app.js) | Cena Three.js, gestos, seleção de conjuntos e interpolação das posições |
-| [src/views.js](src/views.js) | 28 vistas, seleção de conjuntos e enquadramento automático |
+| [src/studio.js](src/studio.js) | Iluminação, sombras, materiais e resolução adaptativa |
+| [src/views.js](src/views.js) | 30 vistas, seleção de conjuntos e enquadramento automático |
 | [src/index.html](src/index.html) | Controles e layout responsivo |
-| [tools/exportar.py](tools/exportar.py) | Exportação da cena original no Blender e substituição dos caracteres da placa |
+| [tools/exportar.py](tools/exportar.py) | Exportação da cena do Blender para a web |
+| [tools/placa.py](tools/placa.py) | Criação da placa fictícia XLX 250R |
 | [docs/xlx.glb.gz](docs/xlx.glb.gz) | Modelo em glTF binário, compactado com gzip |
 | [tools/build.mjs](tools/build.mjs) | Geração do site estático com esbuild |
 | [test/modelo.test.mjs](test/modelo.test.mjs) | Validação do GLB, dos conjuntos e dos recursos do site |
 
-O exportador registra oito posições por conjunto nos campos extras do glTF. As vistas de detalhe da traseira, do tanque, dos punhos, da ignição, das castanhas, do guidão e do escapamento usam deslocamentos próprios para facilitar a inspeção. O visualizador agrupa as malhas por material dentro de cada conjunto, preservando a seleção e reduzindo o trabalho de desenho. A renderização é atualizada durante a interação, a animação e o redimensionamento da janela.
+O exportador registra oito posições por conjunto nos campos extras do glTF. As vistas de detalhe da traseira, do tanque, dos punhos, da ignição, das castanhas, do guidão e do escapamento usam deslocamentos próprios para facilitar a inspeção. O visualizador agrupa as malhas por material dentro de cada conjunto, preservando a seleção e reduzindo o trabalho de desenho. Durante os gestos, o visualizador limita a resolução para reduzir a carga gráfica. Ao soltar, ele recupera a nitidez e atualiza as sombras se alguma peça mudou de posição. Girar a câmera reutiliza as sombras já calculadas.
 
 O GitHub Pages serve a pasta `docs/` da branch `main`. Após alterar `src/`, rode `npm run build` e `npm test` e inclua os arquivos gerados no mesmo commit.
 

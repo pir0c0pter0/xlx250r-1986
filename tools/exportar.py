@@ -1,14 +1,9 @@
 """Exporta a cena local no Blender. Nunca grava sobre o .blend original."""
-import bpy, gzip
+import bpy, gzip, runpy
 from pathlib import Path
 s=bpy.context.scene
 s.frame_set(1)
-# Remoção de todos os campos variáveis da placa local antes da tesselação.
-plate=[o for o in s.objects if o.type=='FONT' and o.parent and o.parent.name.endswith('Para-lama traseiro') and len(o.data.body) in (3,4)]
-assert len(plate)==2
-for o in plate:
- text='XLX' if len(o.data.body)==3 else '250R'
- o.data.body=text;o.name='Modelo '+text;o.data.name=text
+runpy.run_path(str(Path(__file__).with_name('placa.py')))
 folders=[c for c in bpy.data.collections if c.name[:2].isdigit()]
 groups=[o for c in folders for o in c.objects if o.type=='EMPTY']
 def web(p):return [round(float(a),6) for a in (p.x,p.z,-p.y)]

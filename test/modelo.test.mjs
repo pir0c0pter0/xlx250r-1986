@@ -1,3 +1,4 @@
+import { pixelRatio } from "../src/studio.js";
 import { modes, fitView } from "../src/views.js";
 import { Box3, Vector3, Quaternion } from "three";
 import { test } from "node:test";
@@ -24,7 +25,7 @@ test("158 conjuntos com oito posições e todas as peças presentes", () => {
   assert.equal(groups.length, 158);
   assert.equal(
     groups.reduce((count, g) => count + g.children.length, 0),
-    5356,
+    5435,
   );
   for (const g of groups) {
     const { pose, cat } = g.extras;
@@ -59,6 +60,8 @@ test("a página usa arquivos locais e o pacote compilado", () => {
     "tambor.webp",
     "tanque.webp",
     "motor.webp",
+    "magneto.webp",
+    "topo.webp",
     "farol.webp",
     "guidao.webp",
     "ignicao.webp",
@@ -86,7 +89,7 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
   );
   assert.equal(scene.children.length, 158);
   const objects = scene.children.flatMap((group) => group.children);
-  assert.equal(objects.length, 5356);
+  assert.equal(objects.length, 5435);
   assert.ok(objects.every((object) => object.userData.part));
   const rear = scene.children.find(
     (g) => g.userData.gname === "Para-lama traseiro",
@@ -100,14 +103,14 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
   );
 });
 
-test("28 vistas acessíveis e conjuntos da dianteira", () => {
+test("30 vistas acessíveis e conjuntos da dianteira", () => {
   const html = readFileSync("docs/index.html", "utf8");
   const tabs = Array.from(
     html.matchAll(/<button\s+data-view="([^"]+)"/g),
     (m) => m[1],
   );
   assert.deepEqual(tabs.toSorted(), modes.map((m) => m.key).sort());
-  assert.equal(new Set(tabs).size, 28);
+  assert.equal(new Set(tabs).size, 30);
   const selected = (key) =>
     groups.filter((g) => modes.find((m) => m.key === key).accept(g.extras));
   const front = selected("frente");
@@ -224,7 +227,7 @@ test("a boca fica no tanque e o motor inclui os detalhes do RFVC", () => {
   const motor = modes.find((m) => m.key === "motor");
   const selected = groups.filter((g) => motor.accept(g.extras));
   assert.equal(selected.length, 34);
-  assert.equal(selected.flatMap((g) => g.children).length, 954);
+  assert.equal(selected.flatMap((g) => g.children).length, 946);
 });
 
 test("a rabeta inclui as duas setas, a lanterna de dois filamentos e o bagageiro", () => {
@@ -285,4 +288,80 @@ test("traseira reúne roda, transmissão, suspensão e comando do freio", () => 
         .every((g) => rear.includes(g)),
     );
   }
+});
+
+function partsOf(group, prefix) {
+  return groups
+    .find((g) => g.extras.gname === group)
+    .children.map((i) => glb.nodes[i])
+    .filter((n) => n.extras.part.startsWith(prefix));
+}
+test("grade com dois montantes superiores e dois inferiores, centro livre", () => {
+  const posts = partsOf("Grade do farol", "Montante parcial");
+  const bars = partsOf("Grade do farol", "Travessa fina")
+    .map((n) => n.translation[1])
+    .sort((a, b) => a - b);
+  assert.equal(bars.length, 2);
+  assert.equal(posts.length, 4);
+  for (const sign of [-1, 1]) {
+    const side = posts.filter((n) => Math.sign(n.translation[2]) === sign);
+    assert.ok(side.some((n) => n.translation[1] < bars[0]));
+    assert.ok(side.some((n) => n.translation[1] > bars[1]));
+  }
+});
+test("o tanque se estreita junto ao banco e o respiro acompanha a tampa", () => {
+  const [tank] = partsOf("Tanque", "Tanque estampado");
+  const mesh = glb.meshes[tank.mesh].primitives[0];
+  const attr = glb.accessors[mesh.attributes.POSITION];
+  const view = glb.bufferViews[attr.bufferView];
+  const offset =
+    28 + raw.readUInt32LE(12) + (view.byteOffset ?? 0) + (attr.byteOffset ?? 0);
+  function widthAt(x) {
+    let max = 0;
+    for (let i = 0; i < attr.count; i++) {
+      const p = offset + i * (view.byteStride ?? 12);
+      if (Math.abs(raw.readFloatLE(p) + tank.translation[0] - x) < 0.008)
+        max = Math.max(max, Math.abs(raw.readFloatLE(p + 8)));
+    }
+    return max * 2;
+  }
+  assert.ok(widthAt(0.17) > 0.29 && widthAt(0.17) < 0.31);
+  assert.ok(widthAt(-0.12) > 0.18 && widthAt(-0.12) < 0.21);
+  assert.equal(
+    partsOf("Tampa e respiro", "Tubo de respiro do tanque").length,
+    1,
+  );
+});
+test("vistas do magneto e do cabeçote mostram os dois lados do RFVC", () => {
+  const visible = (key) =>
+    groups.filter((g) => modes.find((m) => m.key === key).accept(g.extras));
+  assert.deepEqual(visible("magneto"), visible("motor"));
+  assert.equal(visible("rfvc").length, 5);
+  for (const [group, part, n] of [
+    ["Cabeçote", "Fio usinado", 4],
+    ["Cabeçote", "Aleta do cabeçote", 4],
+    ["Cilindro e aletas", "Aleta de arrefecimento", 6],
+    ["Cilindro e aletas", "Fio usinado", 0],
+    ["Tampa de válvulas", "Inscrição • RFVC", 2],
+    ["Tampa de válvulas", "Tampão do eixo", 4],
+    ["Tampa de válvulas", "Tampa de visita", 4],
+    ["Vela e cachimbo", "Cachimbo de alta tensão", 1],
+    ["Tampa esquerda", "Proteção do pinhão • duas janelas", 1],
+    ["Tampa esquerda", "Bujão de inspeção", 2],
+    ["Tampa direita", "Aresta faceada do filtro", 5],
+  ])
+    assert.equal(partsOf(group, part).length, n, part);
+});
+test("o desenho respeita os limites de pixels durante os gestos e em repouso", () => {
+  for (const [w, h, dpr] of [
+    [390, 844, 3],
+    [3840, 2160, 2],
+    [1024, 768, 1],
+  ]) {
+    const move = pixelRatio(w, h, dpr, true),
+      rest = pixelRatio(w, h, dpr, false);
+    assert.ok(move <= rest && rest <= dpr);
+    assert.ok(move ** 2 * w * h <= 850001 && rest ** 2 * w * h <= 3200001);
+  }
+  assert.ok(pixelRatio(390, 844, 3, false) > pixelRatio(390, 844, 3, true));
 });

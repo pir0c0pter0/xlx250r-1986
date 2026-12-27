@@ -2,14 +2,14 @@ import { modes, fitView } from "./views.js";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { studio, finish, lensUV, headlampMap, pixelRatio } from "./studio.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { gunzipSync } from "three/addons/libs/fflate.module.js";
 const $ = (id) => document.getElementById(id),
   stage = $("stage"),
   load = $("load"),
   bar = $("spread"),
-  buttons = [...$("views").children];
+  buttons = document.querySelectorAll("[data-view]");
 const V = (...v) => new T.Vector3(...v);
 async function init() {
   const renderer = new T.WebGLRenderer({
@@ -17,7 +17,6 @@ async function init() {
     alpha: true,
     powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.03;
   stage.prepend(renderer.domElement);
@@ -31,40 +30,8 @@ async function init() {
   orbit.minZoom = 0.33;
   orbit.maxZoom = 48;
   orbit.screenSpacePanning = true;
-  const pmrem = new T.PMREMGenerator(renderer),
-    room = new RoomEnvironment();
-  scene.environment = pmrem.fromScene(room, 0.04).texture;
-  room.dispose();
-  pmrem.dispose();
-  scene.environmentIntensity = 0.78;
-  scene.add(new T.HemisphereLight(0xffffff, 0xdce4f1, 1.2));
-  function light(x, y, z, power, hue) {
-    const l = new T.DirectionalLight(hue, power);
-    l.position.set(x, y, z);
-    scene.add(l);
-  }
-  light(3, 6, 4, 1.58, 0xfff8ef);
-  light(-4, 2, -3, 1.12, 0xd3e0ff);
-  const tex = document.createElement("canvas");
-  tex.width = tex.height = 200;
-  const ctx = tex.getContext("2d"),
-    grad = ctx.createRadialGradient(100, 100, 0, 100, 100, 100);
-  grad.addColorStop(0, "#15284338");
-  grad.addColorStop(1, "#15284300");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 200, 200);
-  const shadow = new T.Mesh(
-    new T.PlaneGeometry(2.55, 0.76),
-    new T.MeshBasicMaterial({
-      map: new T.CanvasTexture(tex),
-      transparent: true,
-      depthWrite: false,
-    }),
-  );
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = -0.01;
-  scene.add(shadow);
-  const req = await fetch("./xlx.glb.gz?v=rb1");
+  const { floor: shadow, key, updateShadow } = studio(renderer, scene);
+  const req = await fetch("./xlx.glb.gz?v=vd2");
   if (!req.ok) throw Error("GLB " + req.status);
   const packed = new Uint8Array(await req.arrayBuffer());
   $("progress").textContent = "Organizando os conjuntos…";
@@ -80,12 +47,19 @@ async function init() {
   const tankDecals = new Map();
   const lampMaterials = new Set();
   const lampButton = $("light");
-  const lightModes = ["rabeta", "lanterna", "lampada", "pisca"];
+  const frontModes = ["moto", "frente", "farol"];
+  const lightModes = [...frontModes, "rabeta", "lanterna", "lampada", "pisca"];
+  const lensMap = headlampMap();
   function setLight(on) {
     lampButton.setAttribute("aria-pressed", String(on));
     lampButton.querySelector("span").textContent = on ? "Apagar" : "Acender";
-    for (const m of lampMaterials)
-      m.emissiveIntensity = on ? m.userData.power : 0;
+    for (const m of lampMaterials) {
+      const active = m.userData.headlight
+        ? frontModes.includes(modes[mode].key)
+        : !frontModes.includes(modes[mode].key) ||
+          (mode === 0 && !m.name.includes("âmbar"));
+      m.emissiveIntensity = on && active ? m.userData.power : 0;
+    }
     draw();
   }
   lampButton.onclick = () =>
@@ -95,18 +69,12 @@ async function init() {
     // só no tanque para preservar o acabamento nas outras peças.
     const decal =
       group === "Tanque" &&
-      /^(Azul • faixas|Azul royal|Branco • esmalte|Branco • decalques)/.test(
+      /^(Azul • sombra|Azul • faixa|Azul royal|Branco • esmalte|Branco • decalques)/.test(
         m.name,
       );
     const cache = decal ? tankDecals : materials;
     if (!cache.has(m)) {
-      let n = new T.MeshStandardMaterial({
-        name: m.name,
-        color: m.color,
-        roughness: Math.max(m.roughness, 0.2),
-        metalness: Math.min(0.85, m.metalness),
-        side: T.DoubleSide,
-      });
+      const n = finish(m);
       if (
         /Vidro prismático|Policarbonato (âmbar|rubi)|Quartzo da lâmpada/.test(
           n.name,
@@ -123,11 +91,23 @@ async function init() {
         n.metalness = 0.13;
         n.roughness = 0.13;
       }
-      if (/vermelho|azul|vinil/i.test(n.name)) {
-        n.color.multiplyScalar(0.84);
-        n.roughness = 0.31;
+      if (
+        /^(Vidro prismático|Alumínio • refletor metalizado|Luz quente • filamento)/.test(
+          n.name,
+        )
+      ) {
+        const glass = n.name.startsWith("Vidro");
+        if (glass) n.side = T.DoubleSide;
+        if (glass || n.name.startsWith("Alumínio")) {
+          n.emissiveMap = lensMap;
+          if (glass) n.opacity = 0.47;
+        }
+        n.emissive.set(0xffcb85);
+        n.userData.headlight = true;
+        n.userData.power = glass ? 5 : n.emissiveMap ? 4 : 10;
+        n.emissiveIntensity = 0;
+        lampMaterials.add(n);
       }
-      // Só materiais exclusivos da rabeta recebem a simulação de luz.
       if (
         /^(Policarbonato rubi|Prismas da lanterna|Filamento • tungstênio|Policarbonato âmbar • facetas)/.test(
           n.name,
@@ -143,7 +123,11 @@ async function init() {
       if (decal) {
         n.polygonOffset = true;
         n.polygonOffsetFactor = -0.86;
-        n.polygonOffsetUnits = n.name.includes("decalques") ? -96 : -42;
+        n.polygonOffsetUnits = n.name.includes("cobalto")
+          ? -115
+          : n.name.includes("decalques")
+            ? -80
+            : -42;
       }
       cache.set(m, n);
     }
@@ -166,6 +150,7 @@ async function init() {
       const n = surface(o.material, g.name);
       if (!byMat.has(n)) byMat.set(n, []);
       geo.applyMatrix4(o.matrixWorld);
+      if (n.emissiveMap) lensUV(geo);
       byMat.get(n).push(geo);
     });
     for (const [m, geos] of byMat) {
@@ -174,6 +159,8 @@ async function init() {
       geo.computeBoundingBox();
       geo.computeBoundingSphere();
       const obj = new T.Mesh(geo, m);
+      obj.castShadow = !m.transparent && !m.polygonOffset;
+      obj.receiveShadow = !m.transparent;
       g.add(obj);
       if (geos.length > 1) geos.forEach((k) => k.dispose());
     }
@@ -191,14 +178,59 @@ async function init() {
     span = 2.4,
     height = 1.8,
     renderId = 0;
+  let moving = false,
+    finishTimer,
+    shadowDirty = true;
+  function quality() {
+    const w = stage.clientWidth,
+      h = stage.clientHeight;
+    if (!w || !h) return;
+    const ratio = pixelRatio(w, h, devicePixelRatio, moving);
+    const canvas = renderer.domElement;
+    if (
+      canvas.width !== Math.floor(w * ratio) ||
+      canvas.height !== Math.floor(h * ratio) ||
+      renderer.getPixelRatio() !== ratio
+    )
+      renderer.setDrawingBufferSize(w, h, ratio);
+  }
+  function motion() {
+    if (!moving) {
+      moving = true;
+      quality();
+    }
+    clearTimeout(finishTimer);
+    finishTimer = setTimeout(() => {
+      moving = false;
+      quality();
+      draw();
+    }, 180);
+  }
   function draw() {
     if (!renderId)
       renderId = requestAnimationFrame(() => {
         renderId = 0;
+        if (shadowDirty) {
+          if (moving) key.shadow.intensity = 0;
+          else {
+            updateShadow(base, span, height);
+            shadowDirty = false;
+          }
+        }
         renderer.render(scene, cam);
       });
   }
-  orbit.addEventListener("change", draw);
+  let dragging = false;
+  orbit.addEventListener("start", () => {
+    dragging = true;
+  });
+  orbit.addEventListener("end", () => {
+    dragging = false;
+  });
+  orbit.addEventListener("change", () => {
+    if (dragging) motion();
+    draw();
+  });
   function resize() {
     let w = stage.clientWidth,
       h = stage.clientHeight;
@@ -210,7 +242,7 @@ async function init() {
     cam.right = wide / 2;
     cam.left = -cam.right;
     cam.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
+    quality();
     draw();
   }
   function home() {
@@ -252,8 +284,8 @@ async function init() {
         .lerp(V().fromArray(poses, k[b] * 3), mix);
       if (m.offsets)
         g.position.addScaledVector(V(...m.offsets[g.name]), spread);
-      if (mode === 1 || mode === 2) {
-        const offset = mode === 1 ? V(0, -1.34, 0) : V(-0.95, -1.4, 0.18);
+      if (["motor", "magneto", "carburador"].includes(m.key)) {
+        const offset = mode !== 2 ? V(0, -1.34, 0) : V(-0.95, -1.4, 0.18);
         if (mode === 2) {
           const ref = groups.find((z) => z.name === "Acionamento progressivo")
             .userData.pose;
@@ -263,6 +295,7 @@ async function init() {
         g.position.addScaledVector(offset, -spread);
       }
     }
+    shadowDirty = true;
     shadow.visible = !solo && mode === 0 && spread < 0.16;
     shadow.material.opacity = 1 - spread / 0.16;
     bar.value = Math.round(100 * spread);
@@ -299,8 +332,12 @@ async function init() {
     animation++;
     solo = false;
     mode = m;
+    const engineView = ["motor", "magneto", "rfvc"].includes(modes[m].key);
+    $("engine").hidden = !engineView;
+    $("tip").hidden = engineView;
+    $("clutch").setAttribute("aria-pressed", String(modes[m].key === "motor"));
     lampButton.hidden = !lightModes.includes(modes[m].key);
-    setLight(false);
+    setLight(frontModes.includes(modes[m].key));
     spread = 0;
     showSelection(null);
     buttons.forEach((b) =>
@@ -320,6 +357,8 @@ async function init() {
       setMode(viewIndex(key));
     };
   }
+  $("clutch").onclick = () =>
+    document.querySelector('[data-view="motor"]').click();
   $("reset").onclick = () => {
     animation++;
     solo = false;
@@ -342,6 +381,7 @@ async function init() {
   };
   if (!document.fullscreenEnabled) $("full").hidden = true;
   bar.oninput = () => {
+    motion();
     animation++;
     showSelection(null);
     spread = bar.value / 100;
@@ -355,6 +395,7 @@ async function init() {
       id = ++animation;
     const tick = (now) => {
       if (id !== animation) return;
+      motion();
       let t = Math.min(1, (now - start) / 1050);
       spread = from + (to - from) * (t * t * (3 - 2 * t));
       paint();
@@ -409,6 +450,9 @@ async function init() {
   };
   window.addEventListener("hashchange", startView);
   startView();
+  // O primeiro quadro deve usar o mapa de sombra da vista inicial.
+  updateShadow(base, span, height);
+  shadowDirty = false;
   renderer.render(scene, cam);
   load.hidden = true;
   document.documentElement.dataset.ready = "true";
@@ -419,6 +463,10 @@ async function init() {
     visible: groups.filter((g) => g.visible).length,
     pieces,
     calls: renderer.info.render.calls,
+    moving,
+    pixelRatio: renderer.getPixelRatio(),
+    lighting: lampButton.getAttribute("aria-pressed") === "true",
+    shadowReady: !!key.shadow.map && !shadowDirty,
     xyz: cam.position.toArray(),
     zoom: cam.zoom,
   });

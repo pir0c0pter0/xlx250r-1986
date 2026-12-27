@@ -77,6 +77,11 @@ const rabeta = {
   "Lente do pisca esquerdo": [-0.179, 0.015, -0.139],
 };
 
+const engine = {
+  accept: (u) => u.cat >= 13 && u.cat <= 16,
+  frames: [0, 4],
+};
+
 export const modes = [
   {
     key: "moto",
@@ -87,10 +92,9 @@ export const modes = [
   },
   {
     key: "motor",
-    accept: (u) => u.cat >= 13 && u.cat <= 16,
-    dir: [0.46, 0.18, 1],
+    ...engine,
+    dir: [0.38, 0.16, 1],
     end: [0.63, 0.35, 1],
-    frames: [0, 4],
   },
   {
     key: "carburador",
@@ -238,6 +242,19 @@ export const modes = [
     frames: [0],
     accept: ({ gname }) => gname === "Lâmpada de freio",
   },
+  {
+    key: "magneto",
+    ...engine,
+    dir: [0.26, 0.16, -1],
+    end: [-0.63, 0.35, -1],
+  },
+  detalhe("rfvc", [0.23, 0.22, 1], [0.56, 0.38, 1], {
+    "Cilindro e aletas": [0, 0, 0],
+    Junta: [0.013, 0.049, 0],
+    Cabeçote: [0.026, 0.098, 0],
+    "Tampa de válvulas": [0.064, 0.24, 0],
+    "Vela e cachimbo": [0.121, 0.15, 0.063],
+  }),
 ];
 
 // As malhas já incorporam as transformações locais. Cada conjunto só se desloca.
