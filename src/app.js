@@ -64,7 +64,7 @@ async function init() {
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = -0.01;
   scene.add(shadow);
-  const req = await fetch("./xlx.glb.gz?v=tr1");
+  const req = await fetch("./xlx.glb.gz?v=rb1");
   if (!req.ok) throw Error("GLB " + req.status);
   const packed = new Uint8Array(await req.arrayBuffer());
   $("progress").textContent = "Organizando os conjuntos…";
@@ -78,6 +78,18 @@ async function init() {
     materials = new Map();
   let pieces = 0;
   const tankDecals = new Map();
+  const lampMaterials = new Set();
+  const lampButton = $("light");
+  const lightModes = ["rabeta", "lanterna", "lampada", "pisca"];
+  function setLight(on) {
+    lampButton.setAttribute("aria-pressed", String(on));
+    lampButton.querySelector("span").textContent = on ? "Apagar" : "Acender";
+    for (const m of lampMaterials)
+      m.emissiveIntensity = on ? m.userData.power : 0;
+    draw();
+  }
+  lampButton.onclick = () =>
+    setLight(lampButton.getAttribute("aria-pressed") !== "true");
   function surface(m, group) {
     // As faixas ficam a menos de 1 mm da chapa. Ajustar a profundidade
     // só no tanque para preservar o acabamento nas outras peças.
@@ -96,10 +108,16 @@ async function init() {
         side: T.DoubleSide,
       });
       if (
-        /Vidro prismático|Policarbonato âmbar|Quartzo da lâmpada/.test(n.name)
+        /Vidro prismático|Policarbonato (âmbar|rubi)|Quartzo da lâmpada/.test(
+          n.name,
+        )
       ) {
         n.transparent = true;
-        n.opacity = n.name.includes("âmbar") ? 0.4 : 0.3;
+        n.opacity = n.name.includes("âmbar")
+          ? 0.4
+          : n.name.includes("rubi")
+            ? 0.42
+            : 0.3;
         n.depthWrite = false;
         n.side = T.FrontSide;
         n.metalness = 0.13;
@@ -108,6 +126,19 @@ async function init() {
       if (/vermelho|azul|vinil/i.test(n.name)) {
         n.color.multiplyScalar(0.84);
         n.roughness = 0.31;
+      }
+      // Só materiais exclusivos da rabeta recebem a simulação de luz.
+      if (
+        /^(Policarbonato rubi|Prismas da lanterna|Filamento • tungstênio|Policarbonato âmbar • facetas)/.test(
+          n.name,
+        )
+      ) {
+        const amber = n.name.includes("âmbar");
+        const wire = n.name.startsWith("Filamento");
+        n.emissive.set(wire ? 0xffd078 : amber ? 0xff7405 : 0xff0810);
+        n.userData.power = wire ? 8 : amber ? 2.2 : n.transparent ? 0.65 : 2.6;
+        n.emissiveIntensity = 0;
+        lampMaterials.add(n);
       }
       if (decal) {
         n.polygonOffset = true;
@@ -124,10 +155,12 @@ async function init() {
     g.name = node.userData.gname;
     g.userData = node.userData;
     const byMat = new Map();
+    // Cada filho direto é um objeto do Blender. O carregador pode dividir
+    // um objeto com vários materiais em malhas separadas.
+    pieces += node.children.length;
     node.updateMatrixWorld(true);
     node.traverse((o) => {
       if (!o.isMesh) return;
-      pieces++;
       if (o.material.name === "Lente do painel") return;
       const geo = o.geometry;
       const n = surface(o.material, g.name);
@@ -148,7 +181,7 @@ async function init() {
     scene.add(g);
   }
   gltf.scene.clear();
-  if (groups.length !== 148) throw Error("Conjuntos " + groups.length);
+  if (groups.length !== 158) throw Error("Conjuntos " + groups.length);
   let mode = 0,
     selected = null,
     solo = false,
@@ -239,6 +272,8 @@ async function init() {
     else draw();
   }
   const labels = {
+    "Pisca -1 / -1": "Pisca traseiro direito",
+    "Pisca -1 / 1": "Pisca traseiro esquerdo",
     "Retrovisor -1": "Retrovisor direito",
     "Retrovisor 1": "Retrovisor esquerdo",
     "Comandos manuais -1": "Manete de freio",
@@ -251,7 +286,8 @@ async function init() {
     $("selection").hidden = !g;
     if (g) $("part").textContent = labels[g.name] ?? g.name;
     $("solo").textContent = solo ? "Voltar" : "Isolar";
-    $("line").hidden = solo || ["painel", "chave"].includes(modes[mode].key);
+    $("line").hidden =
+      solo || ["painel", "chave", "lampada"].includes(modes[mode].key);
   }
   function clear() {
     let refit = solo;
@@ -263,6 +299,8 @@ async function init() {
     animation++;
     solo = false;
     mode = m;
+    lampButton.hidden = !lightModes.includes(modes[m].key);
+    setLight(false);
     spread = 0;
     showSelection(null);
     buttons.forEach((b) =>

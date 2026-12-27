@@ -9,7 +9,9 @@
 
 [![Modelo da XLX com banco azul, tanque vermelho e farol circular](docs/moto.webp)](https://pir0c0pter0.github.io/xlx250r-1986/)
 
-**5.051 objetos gráficos** &nbsp; · &nbsp; **148 conjuntos** &nbsp; · &nbsp; **19 coleções de origem**
+**5.356 objetos gráficos** &nbsp; · &nbsp; **158 conjuntos** &nbsp; · &nbsp; **28 vistas interativas**
+
+[Rabeta](https://pir0c0pter0.github.io/xlx250r-1986/#rabeta) &nbsp; / &nbsp; [Lanterna](https://pir0c0pter0.github.io/xlx250r-1986/#lanterna) &nbsp; / &nbsp; [Pisca](https://pir0c0pter0.github.io/xlx250r-1986/#pisca) &nbsp; / &nbsp; [Bagageiro](https://pir0c0pter0.github.io/xlx250r-1986/#bagageiro) &nbsp; / &nbsp; [Lâmpada](https://pir0c0pter0.github.io/xlx250r-1986/#lampada)
 
 [Traseira](https://pir0c0pter0.github.io/xlx250r-1986/#traseira) &nbsp; / &nbsp; [Roda traseira](https://pir0c0pter0.github.io/xlx250r-1986/#pneu) &nbsp; / &nbsp; [Relação](https://pir0c0pter0.github.io/xlx250r-1986/#relacao) &nbsp; / &nbsp; [Balança](https://pir0c0pter0.github.io/xlx250r-1986/#balanca) &nbsp; / &nbsp; [Freio a tambor](https://pir0c0pter0.github.io/xlx250r-1986/#tambor)
 
@@ -27,7 +29,18 @@
 
 O modelo nasceu de oito fotografias de uma XLX 250 R de 1986 e dos registros de manutenção do carburador. A pintura vermelha e azul, o farol circular com grade, o pedal de partida e o bagageiro tubular seguem a moto fotografada.
 
-A cena foi construída no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **20 MB** de geometria compactada.
+A cena foi construída em 19 coleções no Blender. O visualizador permite girar a moto, separar os conjuntos e examinar detalhes no celular ou no computador. O primeiro carregamento transfere cerca de **21,5 MB** de geometria compactada.
+
+## Rabeta e iluminação
+
+[![Rabeta montada com lanterna prismática, piscas âmbar e bagageiro tubular](docs/rabeta.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#rabeta)
+
+Abra [Rabeta](https://pir0c0pter0.github.io/xlx250r-1986/#rabeta) e arraste a barra para separar os 15 conjuntos. Toque em **Acender** para observar a luz através das lentes. Em [Lâmpada](https://pir0c0pter0.github.io/xlx250r-1986/#lampada), aproxime o bulbo para ver os dois filamentos. A iluminação é uma simulação visual.
+
+| [Lanterna](https://pir0c0pter0.github.io/xlx250r-1986/#lanterna) | [Pisca](https://pir0c0pter0.github.io/xlx250r-1986/#pisca) | [Bagageiro](https://pir0c0pter0.github.io/xlx250r-1986/#bagageiro) |
+| --- | --- | --- |
+| [![Lente vermelha com prismas](docs/lanterna.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#lanterna) | [![Seta traseira com lente âmbar](docs/pisca.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#pisca) | [![Grade tubular e suportes](docs/bagageiro.webp)](https://pir0c0pter0.github.io/xlx250r-1986/#bagageiro) |
+| Separe lente, lâmpada, refletor e carcaça. | Veja as caneluras da lente e a óptica interna da seta direita. | Afaste a grade para examinar os suportes e as fixações. |
 
 ## Traseira e transmissão
 
@@ -126,7 +139,7 @@ Abra [localhost:8747](http://127.0.0.1:8747/). O modelo público já acompanha o
 | Arquivo | Função |
 | --- | --- |
 | [src/app.js](src/app.js) | Cena Three.js, gestos, seleção de conjuntos e interpolação das posições |
-| [src/views.js](src/views.js) | 24 vistas, seleção de conjuntos e enquadramento automático |
+| [src/views.js](src/views.js) | 28 vistas, seleção de conjuntos e enquadramento automático |
 | [src/index.html](src/index.html) | Controles e layout responsivo |
 | [tools/exportar.py](tools/exportar.py) | Exportação da cena original no Blender e substituição dos caracteres da placa |
 | [docs/xlx.glb.gz](docs/xlx.glb.gz) | Modelo em glTF binário, compactado com gzip |

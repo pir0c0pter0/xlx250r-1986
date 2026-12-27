@@ -43,12 +43,38 @@ const suspensao = {
   "Mola helicoidal": [-0.166, 0.06, 0],
   Amortecedor: [0.08, 0.03, 0],
 };
+const bagageiro = {
+  Bagageiro: [0, 0.125, 0],
+  "Suportes do bagageiro": [0, 0, 0],
+  "Fixação do bagageiro": [0.04, -0.102, 0],
+};
+const lanterna = {
+  "Lanterna traseira": [0, 0, 0],
+  "Refletor da lanterna": [-0.094, 0.019, 0],
+  "Lâmpada de freio": [-0.172, 0.036, 0],
+  "Lente da lanterna": [-0.26, 0.055, 0],
+};
+const pisca = {
+  "Pisca -1 / -1": [0, 0, 0],
+  "Óptica do pisca direito": [-0.073, 0, 0],
+  "Lente do pisca direito": [-0.145, 0, 0],
+};
 const rabeta = {
-  Bagageiro: [0, 0.19, 0],
   "Para-lama traseiro": [0, 0, 0],
-  "Lanterna traseira": [-0.19, 0.03, 0],
-  "Pisca -1 / -1": [0, 0.01, 0.16],
-  "Pisca -1 / 1": [0, 0.01, -0.16],
+  "Suporte da placa": [-0.066, -0.135, 0],
+  Bagageiro: [0, 0.31, 0],
+  "Suportes do bagageiro": [0, 0.16, 0],
+  "Fixação do bagageiro": [0.165, 0.06, 0],
+  "Lanterna traseira": [-0.16, -0.012, 0],
+  "Refletor da lanterna": [-0.268, 0.012, 0],
+  "Lâmpada de freio": [-0.345, 0.035, 0],
+  "Lente da lanterna": [-0.448, 0.06, 0],
+  "Pisca -1 / -1": [0, 0.015, 0.139],
+  "Óptica do pisca direito": [-0.093, 0.015, 0.139],
+  "Lente do pisca direito": [-0.179, 0.015, 0.139],
+  "Pisca -1 / 1": [0, 0.015, -0.139],
+  "Óptica do pisca esquerdo": [-0.093, 0.015, -0.139],
+  "Lente do pisca esquerdo": [-0.179, 0.015, -0.139],
 };
 
 export const modes = [
@@ -201,7 +227,17 @@ export const modes = [
     "Aro e raios • traseira": [-0.18, 0, 0.08],
   }),
   detalhe("prolink", [-0.64, 0.41, 1], [-0.39, 0.24, 1], suspensao),
-  detalhe("rabeta", [-1, 0.34, 0.56], [-1, 0.44, 0.91], rabeta),
+  detalhe("rabeta", [-1, 0.46, 0.52], [-0.46, 0.61, 1], rabeta),
+  detalhe("lanterna", [-1, 0.29, -0.32], [-0.34, 0.31, -1], lanterna),
+  detalhe("pisca", [-1, 0.2, 0.44], [-0.36, 0.43, 1], pisca),
+  detalhe("bagageiro", [-0.83, 0.69, 0.79], [-0.6, 0.42, 1], bagageiro),
+  {
+    key: "lampada",
+    dir: [-0.24, 0.26, 1],
+    end: [-0.24, 0.26, 1],
+    frames: [0],
+    accept: ({ gname }) => gname === "Lâmpada de freio",
+  },
 ];
 
 // As malhas já incorporam as transformações locais. Cada conjunto só se desloca.

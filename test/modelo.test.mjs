@@ -20,11 +20,11 @@ test("GLB 2.0 autocontido, sem caminhos privados", () => {
   const names = rear.children.map((i) => glb.nodes[i].name);
   assert.ok(names.includes("Modelo XLX") && names.includes("Modelo 250R"));
 });
-test("148 conjuntos com oito posições e todas as peças presentes", () => {
-  assert.equal(groups.length, 148);
+test("158 conjuntos com oito posições e todas as peças presentes", () => {
+  assert.equal(groups.length, 158);
   assert.equal(
     groups.reduce((count, g) => count + g.children.length, 0),
-    5051,
+    5356,
   );
   for (const g of groups) {
     const { pose, cat } = g.extras;
@@ -51,6 +51,10 @@ test("a página usa arquivos locais e o pacote compilado", () => {
     "app.js",
     "moto.webp",
     "traseira.webp",
+    "rabeta.webp",
+    "lanterna.webp",
+    "pisca.webp",
+    "bagageiro.webp",
     "relacao.webp",
     "tambor.webp",
     "tanque.webp",
@@ -80,7 +84,10 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
     decode(readFileSync("docs/xlx.glb.gz")).buffer,
     "",
   );
-  assert.equal(scene.children.length, 148);
+  assert.equal(scene.children.length, 158);
+  const objects = scene.children.flatMap((group) => group.children);
+  assert.equal(objects.length, 5356);
+  assert.ok(objects.every((object) => object.userData.part));
   const rear = scene.children.find(
     (g) => g.userData.gname === "Para-lama traseiro",
   );
@@ -93,14 +100,14 @@ test("o mesmo descompactador e leitor 3D do navegador abrem a cena", async () =>
   );
 });
 
-test("24 vistas acessíveis e conjuntos da dianteira", () => {
+test("28 vistas acessíveis e conjuntos da dianteira", () => {
   const html = readFileSync("docs/index.html", "utf8");
   const tabs = Array.from(
     html.matchAll(/<button\s+data-view="([^"]+)"/g),
     (m) => m[1],
   );
   assert.deepEqual(tabs.toSorted(), modes.map((m) => m.key).sort());
-  assert.equal(new Set(tabs).size, 24);
+  assert.equal(new Set(tabs).size, 28);
   const selected = (key) =>
     groups.filter((g) => modes.find((m) => m.key === key).accept(g.extras));
   const front = selected("frente");
@@ -168,7 +175,10 @@ test("vistas explodidas de detalhe separam cada conjunto com seu próprio desloc
     ["tambor", 3],
     ["pneu", 10],
     ["prolink", 3],
-    ["rabeta", 5],
+    ["rabeta", 15],
+    ["lanterna", 4],
+    ["pisca", 3],
+    ["bagageiro", 3],
   ]) {
     const view = modes.find((m) => m.key === key);
     const names = groups
@@ -215,6 +225,28 @@ test("a boca fica no tanque e o motor inclui os detalhes do RFVC", () => {
   const selected = groups.filter((g) => motor.accept(g.extras));
   assert.equal(selected.length, 34);
   assert.equal(selected.flatMap((g) => g.children).length, 954);
+});
+
+test("a rabeta inclui as duas setas, a lanterna de dois filamentos e o bagageiro", () => {
+  const select = (key) =>
+    groups.filter((g) => modes.find((m) => m.key === key).accept(g.extras));
+  const rear = select("rabeta");
+  for (const key of ["lanterna", "pisca", "bagageiro", "lampada"])
+    assert.ok(select(key).every((group) => rear.includes(group)));
+  for (const side of ["direito", "esquerdo"])
+    for (const part of ["Óptica", "Lente"])
+      assert.ok(
+        rear.some((g) => g.extras.gname === part + " do pisca " + side),
+      );
+  const bulb = select("lampada");
+  assert.equal(bulb.length, 1);
+  assert.ok(select("lanterna").includes(bulb[0]));
+  assert.equal(
+    bulb[0].children.filter((i) =>
+      glb.nodes[i].extras.part.startsWith("Filamento da lâmpada"),
+    ).length,
+    2,
+  );
 });
 
 test("traseira reúne roda, transmissão, suspensão e comando do freio", () => {
